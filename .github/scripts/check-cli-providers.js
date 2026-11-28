@@ -6,12 +6,12 @@
  * Licensed under the Apache License, Version 2.0
  *
  * The CLIs change their options without AI.duino changing anything. This script
- * takes the options AI.duino really uses (buildArgs() of each agent module in
- * localProviders/processProviders) and checks that each one still appears in the
- * help text of the installed CLI. No login needed.
- *
- * The options live in the extension code, not in providerConfigs.js: a failed
- * check needs a code change and a release, the remote config cannot fix it.
+ * takes the options AI.duino really uses and checks that each one still appears
+ * in the help text of the installed CLI. No login needed. Both sources count:
+ * - the "cli.args" templates in providerConfigs.js (AI.duino ≥ 2.9.0 uses them,
+ *   so a failure here can be fixed with a config update)
+ * - buildArgs() of each agent module (older versions and the fallback use them;
+ *   a failure here only means older installations are affected)
  *
  * Usage: node .github/scripts/check-cli-providers.js [--all] [--install]
  * --all:     a missing CLI is an error (CI, where all CLIs are installed)
@@ -41,6 +41,7 @@ const CLIS = {
     mistralVibe: { install: 'curl -LsSf https://mistral.ai/vibe/install.sh | bash', help: [['--help']] },
     openCode:    { install: 'curl -fsSL https://opencode.ai/install | bash', help: [['run', '--help']] },
     geminiCli:   { install: 'npm install -g @google/gemini-cli', help: [['--help']] },
+    antigravity: { install: 'curl -fsSL https://antigravity.google/cli/install.sh | bash', help: [['--help']] },
     groqCode:    {
         install: 'git clone --depth 1 https://github.com/NikolaiRadke/groq-code-cli.git "$RUNNER_TEMP/groq-code-cli" && cd "$RUNNER_TEMP/groq-code-cli" && npm install && npm run build && npm link',
         help: [['--help']]
@@ -81,6 +82,20 @@ function collectOptions(buildArgs) {
         ['PROMPT', 'SESSION', true, 'MODEL']
     ];
     const parts = calls.flatMap(call => buildArgs(...call));
+    return [...new Set(parts.filter(part => typeof part === 'string' && OPTION_PATTERN.test(part)))];
+}
+
+/**
+ * Options in the "cli.args" templates of the config
+ * @param {Object} cfg - Provider config
+ * @returns {string[]} Options
+ */
+function configOptions(cfg) {
+    const args = cfg.cli?.args;
+    if (!args || typeof args !== 'object') return [];
+    const parts = Object.entries(args)
+        .filter(([key, list]) => key !== 'order' && Array.isArray(list))
+        .flatMap(([, list]) => list);
     return [...new Set(parts.filter(part => typeof part === 'string' && OPTION_PATTERN.test(part)))];
 }
 
@@ -144,7 +159,7 @@ function main() {
         }
         let options;
         try {
-            options = collectOptions(loadBuildArgs(cfg.agentModule));
+            options = [...new Set([...configOptions(cfg), ...collectOptions(loadBuildArgs(cfg.agentModule))])];
         } catch (e) {
             console.log(`✗ ${cfg.name}: ${e.message}`);
             failed = true;

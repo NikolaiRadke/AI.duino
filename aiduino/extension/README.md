@@ -17,7 +17,7 @@ AI.duino brings powerful AI assistance directly into your IDE — no browser swi
 **Ollama, LM Studio**
 
 ### Agentic Providers (require separate installation)
-**Claude Code, Codex CLI, Mistral Vibe, OpenCode, Gemini CLI, Groq Code, Ollama Agentic**
+**Claude Code, Codex CLI, Mistral Vibe, OpenCode, Antigravity CLI, Gemini CLI (API key only), Groq Code, Ollama Agentic**
 
 > Groq is not Grok — AI.duino is Elon-free! 🤙
 

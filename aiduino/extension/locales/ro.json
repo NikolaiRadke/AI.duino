@@ -74,7 +74,11 @@
     "highCostWarning": "Cost estimat (fără răspuns): ${0} cu {1}. Continuați?",
     "codeApplied": "Cod aplicat",
     "nodePathSaved": "Calea Node.js a fost salvată",
-    "loginCommandCopied": "Nu s-a găsit niciun terminal. Comanda de autentificare a fost copiată: {0}"
+    "loginCommandCopied": "Nu s-a găsit niciun terminal. Comanda de autentificare a fost copiată: {0}",
+    "providerRetired": "{0} nu mai este disponibil.",
+    "providerRetiredUse": "{0} nu mai este disponibil. Folosește {1} în schimb.",
+    "apiKeyLoginConfirm": "{0} se va conecta cu cheia ta API {1} în loc de un cont. Pentru asta AI.duino modifică {2}, deci se aplică și în afara AI.duino.",
+    "apiKeyLoginEnabled": "{0} folosește acum cheia ta API {1}."
   },
   "buttons": {
     "chooseModel": "Alegeți modelul AI",
@@ -118,7 +122,8 @@
     "configureNodePath": "Configurează calea Node.js",
     "enterNodePath": "Introduceți calea Node.js v20+",
     "testProviders": "Testează furnizorii",
-    "loginTerminal": "Autentificare în terminal"
+    "loginTerminal": "Autentificare în terminal",
+    "useApiKey": "Folosește cheia API {0}"
   },
   "descriptions": {
     "improveCodeSelected": "Optimizează codul selectat",
@@ -146,7 +151,8 @@
   },
   "labels": {
     "active": "Activ",
-    "aiHints": "SFATURI AI"
+    "aiHints": "SFATURI AI",
+    "retired": "Retras"
   },
   "prompts": {
     "enterApiKey": "Introduceți cheia API {0}",
@@ -255,7 +261,9 @@
     "localProviderNotFound": "{0} nu a fost găsit la '{1}'. Vă rugăm să configurați calea corectă prin 'Introduceți cheia API'.",
     "localProviderNotRunning": "Nu rulează. Vă rugăm să porniți.",
     "localProviderTimeout": "Sesiunea a expirat",
-    "agentLogin": "{0} necesită o nouă autentificare."
+    "agentLogin": "{0} necesită o nouă autentificare.",
+    "apiKeyLoginNoKey": "{0} are nevoie de cheia ta API {1}, dar în AI.duino nu este salvată niciuna. Configureaz-o mai întâi pentru {1}.",
+    "apiKeyLoginFailed": "{0} nu a putut fi modificat. Verifică fișierul."
   },
   "statusBar": {
     "tooltip": "AI.duino : {0}\nAstăzi: {1} Tokeni{2}\nInput: {3} | Output: {4}\nClick pentru meniu • Ctrl+Shift+C • Click dreapta pentru a comuta",

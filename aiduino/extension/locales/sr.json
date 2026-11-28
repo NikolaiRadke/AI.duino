@@ -74,7 +74,11 @@
     "highCostWarning": "Процењена цена (без одговора): ${0} са {1}. Наставити?",
     "codeApplied": "Код је примењен",
     "nodePathSaved": "Node.js путања је сачувана",
-    "loginCommandCopied": "Терминал није пронађен. Команда за пријаву је копирана: {0}"
+    "loginCommandCopied": "Терминал није пронађен. Команда за пријаву је копирана: {0}",
+    "providerRetired": "{0} више није доступан.",
+    "providerRetiredUse": "{0} више није доступан. Уместо тога користи {1}.",
+    "apiKeyLoginConfirm": "{0} ће се пријављивати твојим {1} API кључем уместо налогом. AI.duino за то мења {2}, па то важи и ван AI.duino.",
+    "apiKeyLoginEnabled": "{0} сада користи твој {1} API кључ."
   },
   "buttons": {
     "chooseModel": "Одабери АИ модел",
@@ -118,7 +122,8 @@
     "configureNodePath": "Конфигуриши Node.js путању",
     "enterNodePath": "Унеси Node.js v20+ путању",
     "testProviders": "Тестирај провајдере",
-    "loginTerminal": "Пријава у терминалу"
+    "loginTerminal": "Пријава у терминалу",
+    "useApiKey": "Користи {0} API кључ"
   },
   "descriptions": {
     "improveCodeSelected": "Оптимизуј означени код",
@@ -152,7 +157,8 @@
   },
   "labels": {
     "active": "Активан",
-    "aiHints": "АИ савети"
+    "aiHints": "АИ савети",
+    "retired": "Укинуто"
   },
   "prompts": {
     "enterApiKey": "Унесите {0} АПИ кључ",
@@ -261,7 +267,9 @@
     "localProviderNotFound": "{0} није пронађен на '{1}'. Молимо конфигуришите исправну путању преко 'Унесите API кључ'.",
     "localProviderNotRunning": "Не ради. Молимо покрените.",
     "localProviderTimeout": "Сесија је истекла",
-    "agentLogin": "{0} захтева нову пријаву."
+    "agentLogin": "{0} захтева нову пријаву.",
+    "apiKeyLoginNoKey": "{0} треба твој {1} API кључ, али у AI.duino није сачуван ниједан. Прво га подеси за {1}.",
+    "apiKeyLoginFailed": "{0} није могуће променити. Провери датотеку."
   },
   "statusBar": {
     "tooltip": "АИ.дуино : {0}\nДанас: {1} Токени{2}\nУлаз: {3} | Излаз: {4}\nКлик за мени • Ctrl+Shift+C • Десни клик за пребацивање",

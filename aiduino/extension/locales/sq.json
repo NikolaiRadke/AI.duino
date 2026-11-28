@@ -74,7 +74,11 @@
     "highCostWarning": "Kosto e vlerësuar (pa përgjigje): ${0} me {1}. Vazhdo?",
     "codeApplied": "Kodi është zbatuar",
     "nodePathSaved": "Rruga e Node.js është ruajtur",
-    "loginCommandCopied": "Nuk u gjet asnjë terminal. Komanda e hyrjes u kopjua: {0}"
+    "loginCommandCopied": "Nuk u gjet asnjë terminal. Komanda e hyrjes u kopjua: {0}",
+    "providerRetired": "{0} nuk është më i disponueshëm.",
+    "providerRetiredUse": "{0} nuk është më i disponueshëm. Përdor {1} në vend të tij.",
+    "apiKeyLoginConfirm": "{0} do të identifikohet me çelësin tënd API të {1} në vend të një llogarie. Për këtë AI.duino ndryshon {2}, ndaj kjo vlen edhe jashtë AI.duino.",
+    "apiKeyLoginEnabled": "{0} tani përdor çelësin tënd API të {1}."
   },
   "buttons": {
     "chooseModel": "Zgjidh modelin AI",
@@ -118,7 +122,8 @@
     "configureNodePath": "Konfiguro rrugën e Node.js",
     "enterNodePath": "Fut rrugën e Node.js v20+",
     "testProviders": "Testo ofruesit",
-    "loginTerminal": "Hyr në terminal"
+    "loginTerminal": "Hyr në terminal",
+    "useApiKey": "Përdor çelësin API të {0}"
   },
   "descriptions": {
     "improveCodeSelected": "Optimizo kodin e zgjedhur",
@@ -152,7 +157,8 @@
   },
   "labels": {
     "active": "Aktiv",
-    "aiHints": "Këshilla AI"
+    "aiHints": "Këshilla AI",
+    "retired": "I ndërprerë"
   },
   "prompts": {
     "enterApiKey": "Vendosni çelësin API të {0}",
@@ -261,7 +267,9 @@
     "localProviderNotFound": "{0} nuk u gjet në '{1}'. Ju lutemi konfiguroni rrugën e duhur përmes 'Fut çelësin API'.",
     "localProviderNotRunning": "Nuk po ekzekutohet. Ju lutemi niseni.",
     "localProviderTimeout": "Sesioni skadoi",
-    "agentLogin": "{0} kërkon hyrje të re."
+    "agentLogin": "{0} kërkon hyrje të re.",
+    "apiKeyLoginNoKey": "{0} ka nevojë për çelësin tënd API të {1}, por në AI.duino nuk është ruajtur asnjë. Konfiguroje fillimisht për {1}.",
+    "apiKeyLoginFailed": "{0} nuk mund të ndryshohej. Kontrollo skedarin."
   },
   "statusBar": {
     "tooltip": "AI.duino : {0}\nSot: {1} Tokenë{2}\nHyrje: {3} | Dalje: {4}\nKliko për menu • Ctrl+Shift+C • Klik i djathtë për ndryshim",

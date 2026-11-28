@@ -74,7 +74,11 @@
     "highCostWarning": "Numatoma kaina (be atsakymo): ${0} naudojant {1}. Tęsti?",
     "codeApplied": "Kodas pritaikytas",
     "nodePathSaved": "Node.js kelias išsaugotas",
-    "loginCommandCopied": "Terminalas nerastas. Prisijungimo komanda nukopijuota: {0}"
+    "loginCommandCopied": "Terminalas nerastas. Prisijungimo komanda nukopijuota: {0}",
+    "providerRetired": "{0} nebepasiekiamas.",
+    "providerRetiredUse": "{0} nebepasiekiamas. Vietoj jo naudok {1}.",
+    "apiKeyLoginConfirm": "{0} prisijungs tavo {1} API raktu vietoj paskyros. Tam AI.duino pakeičia {2}, todėl tai galioja ir už AI.duino ribų.",
+    "apiKeyLoginEnabled": "{0} dabar naudoja tavo {1} API raktą."
   },
   "buttons": {
     "chooseModel": "Pasirinkti AI modelį",
@@ -118,7 +122,8 @@
     "configureNodePath": "Konfigūruoti Node.js kelią",
     "enterNodePath": "Įvesti Node.js v20+ kelią",
     "testProviders": "Testuoti tiekėjus",
-    "loginTerminal": "Prisijungti terminale"
+    "loginTerminal": "Prisijungti terminale",
+    "useApiKey": "Naudoti {0} API raktą"
   },
   "descriptions": {
     "improveCodeSelected": "Optimizuoti pažymėtą kodą",
@@ -152,7 +157,8 @@
   },
   "labels": {
     "active": "Aktyvus",
-    "aiHints": "AI patarimai"
+    "aiHints": "AI patarimai",
+    "retired": "Nutrauktas"
   },
   "prompts": {
     "enterApiKey": "Įveskite {0} API raktą",
@@ -261,7 +267,9 @@
     "localProviderNotFound": "{0} nerastas '{1}'. Prašome sukonfigūruoti teisingą kelią per 'Įvesti API raktą'.",
     "localProviderNotRunning": "Neveikia. Prašome paleisti.",
     "localProviderTimeout": "Sesija baigėsi",
-    "agentLogin": "{0} reikia prisijungti iš naujo."
+    "agentLogin": "{0} reikia prisijungti iš naujo.",
+    "apiKeyLoginNoKey": "{0} reikia tavo {1} API rakto, bet AI.duino jo neišsaugota. Pirmiausia nustatyk jį {1}.",
+    "apiKeyLoginFailed": "Nepavyko pakeisti {0}. Patikrink failą."
   },
   "statusBar": {
     "tooltip": "AI.duino : {0}\nŠiandien: {1} Žetonai{2}\nĮvestis: {3} | Išvestis: {4}\nPaspaudimas meniu • Ctrl+Shift+C • Dešinys paspaudimas perjungimui",

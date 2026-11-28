@@ -6,6 +6,7 @@
  */
 
 const { executeProcessProvider } = require('./processProvider');
+const cliSupport = require('./cliSupport');
 const { fileExists, loadNodePath } = require('../../utils/fileManager');
 
 /**
@@ -67,13 +68,13 @@ function extractResponse(stdout) {
  * @param {string|null} modelId - Selected model ID
  * @returns {Promise<string>} Raw output from Gemini CLI
  */
-async function executeCommand(toolPath, prompt, context, sessionId = null, workspacePath = null, agenticMode = false, modelId = null) {
+async function executeCommand(toolPath, prompt, context, sessionId = null, workspacePath = null, agenticMode = false, modelId = null, run = {}) {
     const { t } = context;
-    const args = buildArgs(prompt, sessionId, agenticMode, modelId);
+    const cli = run.provider?.cli;
+    const args = cliSupport.buildArgs(cli, { prompt, sessionId, agenticMode, modelId })
+        || buildArgs(prompt, sessionId, agenticMode, modelId);
     
     // Get Node.js v20+ path from fileManager
-    // WICHTIG: providers muss von wo anders kommen!
-    const { PROVIDER_CONFIGS } = require('../../config/providerConfigs');
     const nodePath = loadNodePath();
     
     if (!nodePath || !fileExists(nodePath)) {
@@ -96,6 +97,9 @@ async function executeCommand(toolPath, prompt, context, sessionId = null, works
     const finalArgs = [geminiPath, ...args];
     
     const options = workspacePath ? { cwd: workspacePath } : {};
+    const input = cliSupport.stdinInput(cli, prompt, null);
+    if (input !== null) options.input = input;
+    if (run.env) options.env = run.env;
     
     return executeProcessProvider(nodePath, finalArgs, 'Gemini CLI', t, 300000, options);
 }

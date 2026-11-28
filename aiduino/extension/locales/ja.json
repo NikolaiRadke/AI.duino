@@ -71,7 +71,11 @@
     "highCostWarning": "推定コスト（応答なし）：${0}（{1}使用）。続行しますか？",
     "codeApplied": "コードが適用されました",
     "nodePathSaved": "Node.jsパスが保存されました",
-    "loginCommandCopied": "ターミナルが見つかりません。ログインコマンドをコピーしました: {0}"
+    "loginCommandCopied": "ターミナルが見つかりません。ログインコマンドをコピーしました: {0}",
+    "providerRetired": "{0} は利用できなくなりました。",
+    "providerRetiredUse": "{0} は利用できなくなりました。代わりに {1} を使用してください。",
+    "apiKeyLoginConfirm": "{0} はアカウントの代わりに {1} の API キーでログインします。そのため AI.duino は {2} を変更します。これは AI.duino 以外にも適用されます。",
+    "apiKeyLoginEnabled": "{0} は {1} の API キーを使用するようになりました。"
   },
   "buttons": {
     "chooseModel": "AIモデルを選択",
@@ -115,7 +119,8 @@
     "configureNodePath": "Node.jsパスを設定",
     "enterNodePath": "Node.js v20+パスを入力",
     "testProviders": "プロバイダーをテスト",
-    "loginTerminal": "ターミナルでログイン"
+    "loginTerminal": "ターミナルでログイン",
+    "useApiKey": "{0} の API キーを使用"
   },
   "descriptions": {
     "improveCodeSelected": "選択したコードを最適化",
@@ -149,7 +154,8 @@
   },
   "labels": {
     "active": "アクティブ",
-    "aiHints": "AIヒント"
+    "aiHints": "AIヒント",
+    "retired": "提供終了"
   },
   "prompts": {
     "enterApiKey": "{0} APIキーを入力",
@@ -257,7 +263,9 @@
     "localProviderNotFound": "'{1}'で{0}が見つかりません。'APIキーを入力'から正しいパスを設定してください。",
     "localProviderNotRunning": "実行されていません。開始してください。",
     "localProviderTimeout": "セッションが期限切れです",
-    "agentLogin": "{0} は再ログインが必要です。"
+    "agentLogin": "{0} は再ログインが必要です。",
+    "apiKeyLoginNoKey": "{0} には {1} の API キーが必要ですが、AI.duino に保存されていません。先に {1} 用に設定してください。",
+    "apiKeyLoginFailed": "{0} を変更できませんでした。ファイルを確認してください。"
   },
   "statusBar": {
     "tooltip": "AI.duino : {0}\n今日: {1}トークン{2}\n入力: {3} | 出力: {4}\nメニューはクリック • Ctrl+Shift+C • 切り替えは右クリック",

@@ -74,7 +74,11 @@
     "highCostWarning": "Estimated cost (without response): ${0} with {1}. Continue?",
     "codeApplied": "Code has been applied",
     "nodePathSaved": "Node.js path has been saved",
-    "loginCommandCopied": "No terminal found. The login command was copied: {0}"
+    "loginCommandCopied": "No terminal found. The login command was copied: {0}",
+    "providerRetired": "{0} is no longer available.",
+    "providerRetiredUse": "{0} is no longer available. Use {1} instead.",
+    "apiKeyLoginConfirm": "{0} will log in with your {1} API key instead of an account. AI.duino changes {2} for this, so it also applies outside AI.duino.",
+    "apiKeyLoginEnabled": "{0} now uses your {1} API key."
   },
   "buttons": {
     "chooseModel": "Choose AI Model",
@@ -118,7 +122,8 @@
     "configureNodePath": "Configure Node.js Path",
     "enterNodePath": "Enter Node.js v20+ Path",
     "testProviders": "Test Providers",
-    "loginTerminal": "Log in in a terminal"
+    "loginTerminal": "Log in in a terminal",
+    "useApiKey": "Use {0} API key"
   },
   "descriptions": {
     "improveCodeSelected": "Optimize selected code",
@@ -152,7 +157,8 @@
   },
   "labels": {
     "active": "Active",
-    "aiHints": "AI HINTS"
+    "aiHints": "AI HINTS",
+    "retired": "Retired"
   },
   "prompts": {
     "enterApiKey": "Enter {0} API Key",
@@ -261,7 +267,9 @@
     "localProviderNotFound": "{0} not found at '{1}'. Please configure correct path via 'Enter API Key'.",
     "localProviderNotRunning": "Not running. Please start.",
     "localProviderTimeout": "Session expired",
-    "agentLogin": "{0} needs a new login."
+    "agentLogin": "{0} needs a new login.",
+    "apiKeyLoginNoKey": "{0} needs your {1} API key, but none is stored in AI.duino. Set it up for {1} first.",
+    "apiKeyLoginFailed": "Could not change {0}. Please check the file."
   },
   "statusBar": {
     "tooltip": "AI.duino : {0}\nToday: {1} Tokens{2}\nInput: {3} | Output: {4}\nClick for menu • Ctrl+Shift+C • Right-click to switch",

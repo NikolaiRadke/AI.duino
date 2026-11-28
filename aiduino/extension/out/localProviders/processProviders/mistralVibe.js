@@ -12,6 +12,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { executeProcessProvider } = require('./processProvider');
+const cliSupport = require('./cliSupport');
 
 const EXPORT_FILE = 'export.json';
 const MIN_VERSION = '3.0';
@@ -134,13 +135,19 @@ function isStaleSession(message) {
  * @param {string|null} modelId - Selected model ID (unused, see buildArgs)
  * @returns {Promise<string>} Streamed output plus export report
  */
-async function executeCommand(toolPath, prompt, context, sessionId = null, workspacePath = null, agenticMode = false, modelId = null) {
+async function executeCommand(toolPath, prompt, context, sessionId = null, workspacePath = null, agenticMode = false, modelId = null, run = {}) {
     const { t } = context;
+    const cli = run.provider?.cli;
     const runDir = fs.mkdtempSync(path.join(os.tmpdir(), 'aiduino-vibe-'));
-    const args = buildArgs(runDir, sessionId, agenticMode);
+    // Model selection stays in Vibe's own config unless the config templates say otherwise
+    const args = cliSupport.buildArgs(cli, { prompt, sessionId, agenticMode, modelId: null, runDir })
+        || buildArgs(runDir, sessionId, agenticMode);
 
     // Pass workspacePath as cwd so Vibe can access sketch files, prompt via stdin
-    const options = workspacePath ? { cwd: workspacePath, input: prompt } : { input: prompt };
+    const options = workspacePath ? { cwd: workspacePath } : {};
+    const input = cliSupport.stdinInput(cli, prompt, prompt);
+    if (input !== null) options.input = input;
+    if (run.env) options.env = run.env;
 
     try {
         const output = await executeProcessProvider(toolPath, args, 'Mistral Vibe', t, 300000, options);
@@ -154,7 +161,7 @@ async function executeCommand(toolPath, prompt, context, sessionId = null, works
     } catch (error) {
         // Vibe 2.x does not know --output-dir and --trust
         if (/unrecognized arguments|no such option|unknown option/i.test(error.message || '')) {
-            throw new Error(t('errors.cliTooOld', 'Mistral Vibe', MIN_VERSION, UPDATE_HINT));
+            throw new Error(t('errors.cliTooOld', 'Mistral Vibe', cli?.minVersion || MIN_VERSION, cli?.updateHint || UPDATE_HINT));
         }
         throw error;
     } finally {

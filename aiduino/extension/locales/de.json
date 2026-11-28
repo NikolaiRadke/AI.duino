@@ -74,7 +74,11 @@
     "highCostWarning": "Geschätzte Kosten (ohne Antwort): ${0} mit {1}. Fortfahren?",
     "codeApplied": "Code wurde übernommen",
     "nodePathSaved": "Node.js-Pfad wurde gespeichert",
-    "loginCommandCopied": "Kein Terminal gefunden. Der Anmeldebefehl wurde kopiert: {0}"
+    "loginCommandCopied": "Kein Terminal gefunden. Der Anmeldebefehl wurde kopiert: {0}",
+    "providerRetired": "{0} ist nicht mehr verfügbar.",
+    "providerRetiredUse": "{0} ist nicht mehr verfügbar. Nutze stattdessen {1}.",
+    "apiKeyLoginConfirm": "{0} meldet sich dann mit deinem {1}-API-Schlüssel statt mit einem Konto an. AI.duino ändert dafür {2}, das gilt also auch außerhalb von AI.duino.",
+    "apiKeyLoginEnabled": "{0} verwendet jetzt deinen {1}-API-Schlüssel."
   },
   "buttons": {
     "chooseModel": "KI-Modell wählen",
@@ -118,7 +122,8 @@
     "configureNodePath": "Node.js-Pfad konfigurieren",
     "enterNodePath": "Node.js v20+ Pfad eingeben",
     "testProviders": "Provider testen",
-    "loginTerminal": "Im Terminal anmelden"
+    "loginTerminal": "Im Terminal anmelden",
+    "useApiKey": "{0}-API-Schlüssel verwenden"
   },
   "descriptions": {
     "improveCodeSelected": "Ausgewählten Code optimieren",
@@ -152,7 +157,8 @@
   },
   "labels": {
     "active": "Aktiv",
-    "aiHints": "KI-Hinweise"
+    "aiHints": "KI-Hinweise",
+    "retired": "Eingestellt"
   },
   "prompts": {
     "enterApiKey": "{0} API-Schlüssel eingeben",
@@ -261,7 +267,9 @@
     "localProviderNotFound": "{0} nicht gefunden unter '{1}'. Bitte korrekten Pfad über 'API Key eingeben' konfigurieren.",
     "localProviderNotRunning": "läuft nicht. Bitte starten.",
     "localProviderTimeout": "Sitzung abgelaufen",
-    "agentLogin": "{0} braucht eine neue Anmeldung."
+    "agentLogin": "{0} braucht eine neue Anmeldung.",
+    "apiKeyLoginNoKey": "{0} braucht deinen {1}-API-Schlüssel, in AI.duino ist aber keiner gespeichert. Richte ihn zuerst für {1} ein.",
+    "apiKeyLoginFailed": "{0} konnte nicht geändert werden. Bitte prüfe die Datei."
   },
   "statusBar": {
     "tooltip": "AI.duino : {0}\nHeute: {1} Tokens{2}\nInput: {3} | Output: {4}\nKlick für Menü • Strg+Shift+C • Rechtsklick zum Wechseln",

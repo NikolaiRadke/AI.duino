@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.9.0
+Maintenance release for long-term operation: almost everything that used to need a new release can now be fixed by a provider config update.
+* Added provider "Antigravity CLI (≥ v2.9.0)", Google's successor of Gemini CLI, with Google account or Gemini API key login (AI.duino asks before switching Antigravity to the API key)
+* Changed Gemini CLI to "Gemini CLI (API key only)": Google ended it for free, Pro and Ultra accounts on June 18, 2026
+* Added CLI start options, login commands and error patterns to the provider config, so a changed CLI is fixed by a config update instead of a release (built-in defaults stay as fallback)
+* Added model lists reported by the CLIs themselves (Codex CLI, Antigravity CLI), in addition to the fixed lists
+* Added Arduino IDE data to the provider config (board detection log lines, arduino-cli and log paths), so an IDE update can be followed by a config update
+* Added a hint when a CLI is too old for an option, and a marker for retired providers
+* Added a safety check for the provider config: it must stay configuration; changes to hostnames, paths or risky CLI options need a human review
+* Added weekly checks of all CLI providers against the real CLIs (GitHub workflow)
+* Changed: the provider config stays compatible with older AI.duino versions; they ignore the new fields
+* Fixed "Get API key" opening an outdated Gemini page; links now come from the provider config
+* Removed a leftover test script
+
 ## 2.8.0
 Last feature release. From now on AI.duino only gets provider updates; agentic work continues in [Agentuino](https://github.com/NikolaiRadke/Agentuino).
 * Added custom semantic anchors: create, edit and delete them in the prompt editor

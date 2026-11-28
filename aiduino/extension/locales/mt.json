@@ -74,7 +74,11 @@
     "highCostWarning": "Spiża stmata (mingħajr risposta): ${0} b'{1}. Kompli?",
     "codeApplied": "Il-kodiċi ġie applikat",
     "nodePathSaved": "Il-mogħdija Node.js ġiet salvata",
-    "loginCommandCopied": "Ma nstab l-ebda terminal. Il-kmand tal-login ġie kkupjat: {0}"
+    "loginCommandCopied": "Ma nstab l-ebda terminal. Il-kmand tal-login ġie kkupjat: {0}",
+    "providerRetired": "{0} m'għadux disponibbli.",
+    "providerRetiredUse": "{0} m'għadux disponibbli. Uża {1} minflok.",
+    "apiKeyLoginConfirm": "{0} se jidħol biċ-ċavetta API tiegħek ta' {1} minflok b'kont. Għal dan AI.duino jibdel {2}, għalhekk dan japplika wkoll barra AI.duino.",
+    "apiKeyLoginEnabled": "{0} issa juża ċ-ċavetta API tiegħek ta' {1}."
   },
   "buttons": {
     "chooseModel": "Agħżel mudell AI",
@@ -118,7 +122,8 @@
     "configureNodePath": "Ikkonfigura mogħdija Node.js",
     "enterNodePath": "Daħħal mogħdija Node.js v20+",
     "testProviders": "Ttestja l-fornituri",
-    "loginTerminal": "Idħol f'terminal"
+    "loginTerminal": "Idħol f'terminal",
+    "useApiKey": "Uża ċ-ċavetta API ta' {0}"
   },
   "descriptions": {
     "improveCodeSelected": "Ħassan il-kodiċi magħżul",
@@ -152,7 +157,8 @@
   },
   "labels": {
     "active": "Attiv",
-    "aiHints": "Ħintat tal-AI"
+    "aiHints": "Ħintat tal-AI",
+    "retired": "Irtirat"
   },
   "prompts": {
     "enterApiKey": "Daħħal {0} API key",
@@ -261,7 +267,9 @@
     "localProviderNotFound": "{0} ma nstabx f'{1}'. Jekk jogħġbok ikkonfigura l-mogħdija t-tajba permezz ta' 'Daħħal iċ-ċavetta tal-API'.",
     "localProviderNotRunning": "Mhux qed jaħdem. Jekk jogħġbok ibda.",
     "localProviderTimeout": "Sessjoni skadiet",
-    "agentLogin": "{0} jeħtieġ login ġdid."
+    "agentLogin": "{0} jeħtieġ login ġdid.",
+    "apiKeyLoginNoKey": "{0} jeħtieġ iċ-ċavetta API tiegħek ta' {1}, iżda ma hemm l-ebda waħda maħżuna f'AI.duino. L-ewwel issettjaha għal {1}.",
+    "apiKeyLoginFailed": "Ma setax jinbidel {0}. Jekk jogħġbok iċċekkja l-fajl."
   },
   "statusBar": {
     "tooltip": "AI.duino : {0}\nIllum: {1} Tokens{2}\nInput: {3} | Output: {4}\nKlikkja għal menu • Ctrl+Shift+C • Right click biex tibdel",

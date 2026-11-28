@@ -74,7 +74,11 @@
     "highCostWarning": "Hinnanguline kulu (ilma vastuseta): ${0} kasutades {1}. Jätkata?",
     "codeApplied": "Kood on rakendatud",
     "nodePathSaved": "Node.js tee on salvestatud",
-    "loginCommandCopied": "Terminali ei leitud. Sisselogimise käsk kopeeriti: {0}"
+    "loginCommandCopied": "Terminali ei leitud. Sisselogimise käsk kopeeriti: {0}",
+    "providerRetired": "{0} pole enam saadaval.",
+    "providerRetiredUse": "{0} pole enam saadaval. Kasuta selle asemel {1}.",
+    "apiKeyLoginConfirm": "{0} logib sisse sinu {1} API-võtmega konto asemel. AI.duino muudab selleks faili {2}, seega kehtib see ka väljaspool AI.duinot.",
+    "apiKeyLoginEnabled": "{0} kasutab nüüd sinu {1} API-võtit."
   },
   "buttons": {
     "chooseModel": "Vali AI mudel",
@@ -118,7 +122,8 @@
     "configureNodePath": "Konfigureeri Node.js tee",
     "enterNodePath": "Sisesta Node.js v20+ tee",
     "testProviders": "Testi pakkujaid",
-    "loginTerminal": "Logi sisse terminalis"
+    "loginTerminal": "Logi sisse terminalis",
+    "useApiKey": "Kasuta {0} API-võtit"
   },
   "descriptions": {
     "improveCodeSelected": "Optimiseeri märgitud kood",
@@ -152,7 +157,8 @@
   },
   "labels": {
     "active": "Aktiivne",
-    "aiHints": "AI nõuanded"
+    "aiHints": "AI nõuanded",
+    "retired": "Lõpetatud"
   },
   "prompts": {
     "enterApiKey": "Sisestage {0} API võti",
@@ -261,7 +267,9 @@
     "localProviderNotFound": "{0} ei leitud aadressilt '{1}'. Palun seadistage õige tee 'API võtme sisestamine' kaudu.",
     "localProviderNotRunning": "Ei tööta. Palun käivitage.",
     "localProviderTimeout": "Seanss aegus",
-    "agentLogin": "{0} vajab uut sisselogimist."
+    "agentLogin": "{0} vajab uut sisselogimist.",
+    "apiKeyLoginNoKey": "{0} vajab sinu {1} API-võtit, kuid AI.duinos pole ühtegi salvestatud. Seadista see kõigepealt {1} jaoks.",
+    "apiKeyLoginFailed": "Faili {0} ei saanud muuta. Palun kontrolli faili."
   },
   "statusBar": {
     "tooltip": "AI.duino : {0}\nTäna: {1} Tokenid{2}\nSisend: {3} | Väljund: {4}\nKlõps menüü jaoks • Ctrl+Shift+C • Parem klõps vahetamiseks",

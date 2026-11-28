@@ -74,7 +74,11 @@
     "highCostWarning": "Becsült költség (válasz nélkül): ${0} használatával: {1}. Folytatod?",
     "codeApplied": "Kód alkalmazva",
     "nodePathSaved": "Node.js útvonal mentve",
-    "loginCommandCopied": "Nem található terminál. A bejelentkezési parancs a vágólapra került: {0}"
+    "loginCommandCopied": "Nem található terminál. A bejelentkezési parancs a vágólapra került: {0}",
+    "providerRetired": "A(z) {0} már nem érhető el.",
+    "providerRetiredUse": "A(z) {0} már nem érhető el. Használd helyette ezt: {1}.",
+    "apiKeyLoginConfirm": "A(z) {0} fiók helyett a(z) {1} API-kulcsoddal fog bejelentkezni. Ehhez az AI.duino módosítja ezt: {2}, így ez az AI.duinón kívül is érvényes.",
+    "apiKeyLoginEnabled": "A(z) {0} mostantól a(z) {1} API-kulcsodat használja."
   },
   "buttons": {
     "chooseModel": "AI modell választása",
@@ -118,7 +122,8 @@
     "configureNodePath": "Node.js útvonal konfigurálása",
     "enterNodePath": "Node.js v20+ útvonal megadása",
     "testProviders": "Szolgáltatók tesztelése",
-    "loginTerminal": "Bejelentkezés terminálban"
+    "loginTerminal": "Bejelentkezés terminálban",
+    "useApiKey": "{0} API-kulcs használata"
   },
   "descriptions": {
     "improveCodeSelected": "Kijelölt kód optimalizálása",
@@ -152,7 +157,8 @@
   },
   "labels": {
     "active": "Aktív",
-    "aiHints": "AI tippek"
+    "aiHints": "AI tippek",
+    "retired": "Megszűnt"
   },
   "prompts": {
     "enterApiKey": "{0} API kulcs megadása",
@@ -261,7 +267,9 @@
     "localProviderNotFound": "{0} nem található itt: '{1}'. Kérjük konfigurálja a helyes útvonalat az 'API kulcs megadása' segítségével.",
     "localProviderNotRunning": "Nem fut. Kérjük indítsa el.",
     "localProviderTimeout": "Munkamenet lejárt",
-    "agentLogin": "A(z) {0} új bejelentkezést igényel."
+    "agentLogin": "A(z) {0} új bejelentkezést igényel.",
+    "apiKeyLoginNoKey": "A(z) {0} igényli a(z) {1} API-kulcsodat, de az AI.duinóban nincs ilyen mentve. Először állítsd be a(z) {1} számára.",
+    "apiKeyLoginFailed": "Nem sikerült módosítani: {0}. Ellenőrizd a fájlt."
   },
   "statusBar": {
     "tooltip": "AI.duino : {0}\nMa: {1} Token{2}\nBemenet: {3} | Kimenet: {4}\nKattints a menühöz • Ctrl+Shift+C • Jobb katt a váltáshoz",

@@ -74,7 +74,11 @@
     "highCostWarning": "Tahmini maliyet (yanıt hariç): ${0} ({1} ile). Devam edilsin mi?",
     "codeApplied": "Kod uygulandı",
     "nodePathSaved": "Node.js yolu kaydedildi",
-    "loginCommandCopied": "Terminal bulunamadı. Oturum açma komutu kopyalandı: {0}"
+    "loginCommandCopied": "Terminal bulunamadı. Oturum açma komutu kopyalandı: {0}",
+    "providerRetired": "{0} artık kullanılamıyor.",
+    "providerRetiredUse": "{0} artık kullanılamıyor. Bunun yerine {1} kullan.",
+    "apiKeyLoginConfirm": "{0}, hesap yerine {1} API anahtarınla oturum açacak. Bunun için AI.duino {2} dosyasını değiştirir; bu nedenle AI.duino dışında da geçerlidir.",
+    "apiKeyLoginEnabled": "{0} artık {1} API anahtarını kullanıyor."
   },
   "buttons": {
     "chooseModel": "YZ Modeli Seç",
@@ -118,7 +122,8 @@
     "configureNodePath": "Node.js yolunu yapılandır",
     "enterNodePath": "Node.js v20+ yolunu girin",
     "testProviders": "Sağlayıcıları test et",
-    "loginTerminal": "Terminalde oturum aç"
+    "loginTerminal": "Terminalde oturum aç",
+    "useApiKey": "{0} API anahtarını kullan"
   },
   "descriptions": {
     "improveCodeSelected": "Seçili kodu optimize et",
@@ -152,7 +157,8 @@
   },
   "labels": {
     "active": "Aktif",
-    "aiHints": "YAPAY ZEKA İPUÇLARI"
+    "aiHints": "YAPAY ZEKA İPUÇLARI",
+    "retired": "Kullanımdan kaldırıldı"
   },
   "prompts": {
     "enterApiKey": "{0} API Anahtarını girin",
@@ -261,7 +267,9 @@
     "localProviderNotFound": "{0} '{1}' konumunda bulunamadı. Lütfen 'API Anahtarını Gir' yoluyla doğru yolu yapılandırın.",
     "localProviderNotRunning": "Çalışmıyor. Lütfen başlatın.",
     "localProviderTimeout": "Oturum süresi doldu",
-    "agentLogin": "{0} yeniden oturum açmayı gerektiriyor."
+    "agentLogin": "{0} yeniden oturum açmayı gerektiriyor.",
+    "apiKeyLoginNoKey": "{0} için {1} API anahtarın gerekiyor, ancak AI.duino'da kayıtlı bir anahtar yok. Önce {1} için ayarla.",
+    "apiKeyLoginFailed": "{0} değiştirilemedi. Lütfen dosyayı kontrol et."
   },
   "statusBar": {
     "tooltip": "AI.duino : {0}\nBugün: {1} Token{2}\nGiriş: {3} | Çıkış: {4}\nMenü için tıkla • Ctrl+Shift+C • Değiştirmek için sağ tıkla",

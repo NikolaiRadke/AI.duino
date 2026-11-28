@@ -4,6 +4,7 @@
  */
 
 const { executeProcessProvider, cleanProcessOutput } = require('./processProvider');
+const cliSupport = require('./cliSupport');
 
 /**
  * Build command arguments with session support
@@ -115,11 +116,16 @@ function isStaleSession(message) {
  * @param {string|null} modelId - Selected model ID
  * @returns {Promise<string>} Raw output from OpenCode
  */
-async function executeCommand(toolPath, prompt, context, sessionId = null, workspacePath = null, agenticMode = false, modelId = null) {
+async function executeCommand(toolPath, prompt, context, sessionId = null, workspacePath = null, agenticMode = false, modelId = null, run = {}) {
     const { t } = context;
-    const args = buildArgs(prompt, sessionId, agenticMode, modelId);
+    const cli = run.provider?.cli;
+    const args = cliSupport.buildArgs(cli, { prompt, sessionId, agenticMode, modelId })
+        || buildArgs(prompt, sessionId, agenticMode, modelId);
     // Prompt via stdin (avoids argument length and quoting problems on Windows)
-    const options = workspacePath ? { cwd: workspacePath, input: prompt } : { input: prompt };
+    const options = workspacePath ? { cwd: workspacePath } : {};
+    const input = cliSupport.stdinInput(cli, prompt, prompt);
+    if (input !== null) options.input = input;
+    if (run.env) options.env = run.env;
     return executeProcessProvider(toolPath, args, 'OpenCode', t, 300000, options);
 }
 

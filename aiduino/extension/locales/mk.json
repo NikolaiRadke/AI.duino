@@ -74,7 +74,11 @@
     "highCostWarning": "Проценета цена (без одговор): ${0} со {1}. Продолжи?",
     "codeApplied": "Кодот е применет",
     "nodePathSaved": "Node.js патеката е зачувана",
-    "loginCommandCopied": "Не е пронајден терминал. Командата за најава е копирана: {0}"
+    "loginCommandCopied": "Не е пронајден терминал. Командата за најава е копирана: {0}",
+    "providerRetired": "{0} повеќе не е достапен.",
+    "providerRetiredUse": "{0} повеќе не е достапен. Наместо тоа користи {1}.",
+    "apiKeyLoginConfirm": "{0} ќе се најавува со твојот {1} API клуч наместо со сметка. За тоа AI.duino го менува {2}, па ова важи и надвор од AI.duino.",
+    "apiKeyLoginEnabled": "{0} сега го користи твојот {1} API клуч."
   },
   "buttons": {
     "chooseModel": "Избери KI модел",
@@ -118,7 +122,8 @@
     "configureNodePath": "Конфигурирај Node.js патека",
     "enterNodePath": "Внеси Node.js v20+ патека",
     "testProviders": "Тестирај провајдери",
-    "loginTerminal": "Најави се во терминал"
+    "loginTerminal": "Најави се во терминал",
+    "useApiKey": "Користи {0} API клуч"
   },
   "descriptions": {
     "improveCodeSelected": "Оптимизирај избран код",
@@ -152,7 +157,8 @@
   },
   "labels": {
     "active": "Активно",
-    "aiHints": "KI совети"
+    "aiHints": "KI совети",
+    "retired": "Укинато"
   },
   "prompts": {
     "enterApiKey": "Внеси {0} API-ключ",
@@ -261,7 +267,9 @@
     "localProviderNotFound": "{0} не е пронајден на '{1}'. Ве молиме конфигурирајте го точниот пат преку 'Внесете API клуч'.",
     "localProviderNotRunning": "Не работи. Ве молиме стартувајте.",
     "localProviderTimeout": "Сесијата истече",
-    "agentLogin": "{0} бара ново најавување."
+    "agentLogin": "{0} бара ново најавување.",
+    "apiKeyLoginNoKey": "На {0} му треба твојот {1} API клуч, но во AI.duino нема зачуван. Прво постави го за {1}.",
+    "apiKeyLoginFailed": "{0} не може да се промени. Провери ја датотеката."
   },
   "statusBar": {
     "tooltip": "AI.duino : {0}\nДенес: {1} токени{2}\nInput: {3} | Output: {4}\nКликни за мени • Ctrl+Shift+C • Десен клик за промена",

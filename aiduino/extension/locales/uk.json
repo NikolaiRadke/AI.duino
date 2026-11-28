@@ -74,7 +74,11 @@
     "highCostWarning": "Орієнтовна вартість (без відповіді): ${0} з {1}. Продовжити?",
     "codeApplied": "Код застосовано",
     "nodePathSaved": "Шлях Node.js збережено",
-    "loginCommandCopied": "Термінал не знайдено. Команду входу скопійовано: {0}"
+    "loginCommandCopied": "Термінал не знайдено. Команду входу скопійовано: {0}",
+    "providerRetired": "{0} більше недоступний.",
+    "providerRetiredUse": "{0} більше недоступний. Натомість використовуй {1}.",
+    "apiKeyLoginConfirm": "{0} входитиме з твоїм API-ключем {1} замість облікового запису. Для цього AI.duino змінює {2}, тож це діє і поза AI.duino.",
+    "apiKeyLoginEnabled": "{0} тепер використовує твій API-ключ {1}."
   },
   "buttons": {
     "chooseModel": "Вибрати модель ШІ",
@@ -118,7 +122,8 @@
     "configureNodePath": "Налаштувати шлях Node.js",
     "enterNodePath": "Введіть шлях Node.js v20+",
     "testProviders": "Тестувати постачальників",
-    "loginTerminal": "Увійти в терміналі"
+    "loginTerminal": "Увійти в терміналі",
+    "useApiKey": "Використати API-ключ {0}"
   },
   "descriptions": {
     "improveCodeSelected": "Оптимізувати виділений код",
@@ -152,7 +157,8 @@
   },
   "labels": {
     "active": "Активна",
-    "aiHints": "Підказки ШІ"
+    "aiHints": "Підказки ШІ",
+    "retired": "Припинено"
   },
   "prompts": {
     "enterApiKey": "Введіть API ключ {0}",
@@ -261,7 +267,9 @@
     "localProviderNotFound": "{0} не знайдено за адресою '{1}'. Будь ласка, налаштуйте правильний шлях через 'Ввести ключ API'.",
     "localProviderNotRunning": "Не запущено. Будь ласка, запустіть.",
     "localProviderTimeout": "Сесія закінчилася",
-    "agentLogin": "{0} потребує повторного входу."
+    "agentLogin": "{0} потребує повторного входу.",
+    "apiKeyLoginNoKey": "{0} потребує твого API-ключа {1}, але в AI.duino його не збережено. Спочатку налаштуй його для {1}.",
+    "apiKeyLoginFailed": "Не вдалося змінити {0}. Перевір файл."
   },
   "statusBar": {
     "tooltip": "AI.duino : {0}\nСьогодні: {1} Токени{2}\nВхід: {3} | Вихід: {4}\nКлік для меню • Ctrl+Shift+C • Правий клік для переключення",

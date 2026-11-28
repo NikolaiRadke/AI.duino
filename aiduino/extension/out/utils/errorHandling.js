@@ -83,7 +83,7 @@ function handleApiError(error, context) {
             if (selection === t('buttons.enterApiKey')) {
                 vscode.commands.executeCommand('aiduino.setApiKey');
             } else if (selection === t('buttons.getApiKey')) {
-                networkUtils.openApiKeyUrl(currentModel);
+                networkUtils.openApiKeyUrl(currentModel, context);
             } else if (selection === t('buttons.switchModel')) {
                 vscode.commands.executeCommand('aiduino.switchModel');
             }
@@ -152,7 +152,7 @@ function handleApiError(error, context) {
             if (selection === t('buttons.enterApiKey')) {
                 vscode.commands.executeCommand('aiduino.setApiKey');
             } else if (selection === t('buttons.getApiKey')) {
-                networkUtils.openApiKeyUrl(currentModel);
+                networkUtils.openApiKeyUrl(currentModel, context);
             } else if (selection === t('buttons.switchModel')) {
                 vscode.commands.executeCommand('aiduino.switchModel');
             }

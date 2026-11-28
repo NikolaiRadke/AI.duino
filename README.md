@@ -3,7 +3,7 @@
 
 AI.duino integrates the API providers **Claude, ChatGPT, Gemini, Mistral, Perplexity and Cohere, Croq**, aggregator services **OpenRouter and Hugging Face**, and local providers **LM Studio and Ollama**. It also works with **VS Code**. Please use the newest Version to avoid annoying bugs.  
 
-Since **V2.6.0**, AI.duino supports full Agentic Coding: Unlike traditional AI chat, Agentic Coding allows the AI to directly read, modify and write your project files — no copy-pasting required. The AI can verify its changes by compiling the code and fixing errors autonomously. It supports **Claude Code, Codex CLI, Mistral Vibe, OpenCode, Gemini CLI, Groq Code Ollama Agentic**. All these providers need additional software installed.  
+Since **V2.6.0**, AI.duino supports full Agentic Coding: Unlike traditional AI chat, Agentic Coding allows the AI to directly read, modify and write your project files — no copy-pasting required. The AI can verify its changes by compiling the code and fixing errors autonomously. It supports **Claude Code, Codex CLI, Mistral Vibe, OpenCode, Antigravity CLI, Gemini CLI (API key only), Groq Code, Ollama Agentic**. All these providers need additional software installed.  
 
 > [!NOTE]
 > Groq ist not Grok! AI.duino is Elon-free! 
@@ -175,7 +175,8 @@ For **Agentic Coding** required: a process provider from either:
 - Codex CLI (ChatGPT): https://github.com/openai/codex
 - Mistral Vibe: https://docs.mistral.ai/mistral-vibe/introduction
 - OpenCode: https://opencode.ai/docs/
-- Gemini CLI: https://geminicli.com/docs/get-started/authentication/
+- Antigravity CLI: https://antigravity.google/docs/cli/
+- Gemini CLI (API key only): https://geminicli.com/docs/get-started/authentication/
 - Groq Code: https://github.com/NikolaiRadke/groq-code-cli
 - Ollama: https://ollama.com/
 

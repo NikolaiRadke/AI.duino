@@ -4,6 +4,7 @@
  */
 
 const { executeProcessProvider } = require('./processProvider');
+const cliSupport = require('./cliSupport');
 
 /**
  * Build command arguments with session support
@@ -71,14 +72,20 @@ function extractResponse(stdout) {
  * @param {string|null} workspacePath - Project directory (used as cwd)
  * @param {boolean} agenticMode - If true, allow file editing
  * @param {string|null} modelId - Selected model ID
+ * @param {Object} run - {provider, env} from the agentic client (optional)
  * @returns {Promise<string>} Raw output from Claude Code
  */
-async function executeCommand(toolPath, prompt, context, sessionId = null, workspacePath = null, agenticMode = false, modelId = null) {
+async function executeCommand(toolPath, prompt, context, sessionId = null, workspacePath = null, agenticMode = false, modelId = null, run = {}) {
     const { t } = context;
-    const args = buildArgs(prompt, sessionId, agenticMode, modelId);
+    const cli = run.provider?.cli;
+    const args = cliSupport.buildArgs(cli, { prompt, sessionId, agenticMode, modelId })
+        || buildArgs(prompt, sessionId, agenticMode, modelId);
     
     // Pass workspacePath as cwd so Claude Code can access sketch files
     const options = workspacePath ? { cwd: workspacePath } : {};
+    const input = cliSupport.stdinInput(cli, prompt, null);
+    if (input !== null) options.input = input;
+    if (run.env) options.env = run.env;
     
     return executeProcessProvider(toolPath, args, 'Claude Code', t, 300000, options);
 }

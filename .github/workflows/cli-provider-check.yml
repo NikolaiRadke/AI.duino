@@ -1,8 +1,8 @@
-# Installs every CLI provider and checks the options AI.duino passes against the
+# Installs every CLI provider and checks the options AI.duino passes (cli.args in
+# providerConfigs.js and the built-in defaults of the agent modules) against the
 # real CLIs. The CLIs change without AI.duino changing anything, so this runs
 # weekly before the scheduled task "AI.duino Provider-Config Wochencheck", which
-# reads the result. Deliberately not a gate on providerConfigs.js PRs: the options
-# live in the extension code, so a failure here needs a release, not a config fix.
+# reads the result, and on config PRs so changed CLI options are verified.
 name: CLI provider check
 
 on:
@@ -12,11 +12,13 @@ on:
   push:
     branches: [main]
     paths:
+      - 'aiduino/extension/out/config/providerConfigs.js'
       - 'aiduino/extension/out/localProviders/processProviders/**'
       - '.github/scripts/check-cli-providers.js'
       - '.github/workflows/cli-provider-check.yml'
   pull_request:
     paths:
+      - 'aiduino/extension/out/config/providerConfigs.js'
       - 'aiduino/extension/out/localProviders/processProviders/**'
       - '.github/scripts/check-cli-providers.js'
       - '.github/workflows/cli-provider-check.yml'
@@ -29,9 +31,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
 

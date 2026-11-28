@@ -15,6 +15,7 @@ const vscode = require('vscode');
 const fs = require('fs');
 const path = require('path');
 const { spawn } = require('child_process');
+const cliSupport = require('../localProviders/processProviders/cliSupport');
 
 const IS_WINDOWS = process.platform === 'win32';
 
@@ -141,11 +142,120 @@ async function openInTerminal(toolPath, args, cwd) {
  * Check whether an error message of a failed run means a missing or expired login
  * @param {string} agentModule - Agent module name from providerConfigs.js
  * @param {string} message - Error message
+ * @param {Object} provider - Provider config (optional): cli.authError wins over the built-in pattern
  * @returns {boolean}
  */
-function isAuthError(agentModule, message) {
+function isAuthError(agentModule, message, provider = null) {
+    const fromConfig = cliSupport.matches(provider?.cli, 'authError', message);
+    if (fromConfig !== null) return Boolean(message) && fromConfig;
     const pattern = AUTH_PATTERNS[agentModule];
     return Boolean(pattern && message && pattern.test(message));
+}
+
+/**
+ * Login arguments: cli.loginArgs from the config, else the built-in ones
+ * @param {Object} provider - Provider config
+ * @returns {string[]} Arguments
+ */
+function loginArgs(provider) {
+    const fromConfig = provider?.cli?.loginArgs;
+    return cliSupport.isStringList(fromConfig) ? fromConfig : (LOGIN_ARGS[provider?.agentModule] || []);
+}
+
+/**
+ * API key login of an agent (e.g. Antigravity with a Gemini API key), from cli.apiKeyLogin:
+ * {keyFrom, env, settingsFile, settings}. The key of the provider keyFrom is passed in the
+ * environment variable env, but only while the agent's settings file contains the settings.
+ * @param {Object} provider - Provider config
+ * @returns {Object|null} Checked block with the resolved settings file, null if none
+ */
+function apiKeyLogin(provider) {
+    const block = provider?.cli?.apiKeyLogin;
+    if (!block || typeof block !== 'object') return null;
+    const { keyFrom, env, settingsFile, settings } = block;
+    if (typeof keyFrom !== 'string' || typeof env !== 'string' || !/^[A-Z][A-Z0-9_]*$/.test(env)) return null;
+    if (typeof settingsFile !== 'string' || !settings || typeof settings !== 'object') return null;
+    const file = cliSupport.fill(settingsFile, { home: require('os').homedir() });
+    return file ? { keyFrom, env, settings, file: path.normalize(file) } : null;
+}
+
+/**
+ * Read a JSON settings file
+ * @param {string} file - Path
+ * @returns {Object|null} Content ({} if the file does not exist), null if unreadable
+ */
+function readSettings(file) {
+    if (!fs.existsSync(file)) return {};
+    try {
+        const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+        return data && typeof data === 'object' && !Array.isArray(data) ? data : null;
+    } catch {
+        return null;
+    }
+}
+
+/**
+ * Stored API key of a provider (keyfile format: key|model)
+ * @param {Object} apiKeys - All stored keys
+ * @param {string} providerId - Provider ID
+ * @returns {string|null} Key
+ */
+function storedKey(apiKeys, providerId) {
+    const value = apiKeys?.[providerId];
+    return typeof value === 'string' && value.trim() ? value.split('|')[0].trim() : null;
+}
+
+/**
+ * Environment for a run: the API key, if the agent is switched to API key login
+ * @param {Object} provider - Provider config
+ * @param {Object} apiKeys - All stored keys
+ * @returns {Object|null} Environment additions, null for none
+ */
+function apiKeyEnv(provider, apiKeys) {
+    const login = apiKeyLogin(provider);
+    if (!login) return null;
+    const settings = readSettings(login.file);
+    const active = settings && Object.entries(login.settings).every(([key, value]) => settings[key] === value);
+    const key = storedKey(apiKeys, login.keyFrom);
+    return active && key ? { [login.env]: key } : null;
+}
+
+/**
+ * Switch the agent to API key login after asking: writes the settings into its settings file
+ * @param {Object} context - Extension context (t, apiKeys, minimalModelManager)
+ * @param {Object} provider - Provider config
+ * @returns {Promise<boolean>} Switched
+ */
+async function enableApiKeyLogin(context, provider) {
+    const { t } = context;
+    const login = apiKeyLogin(provider);
+    if (!login) return false;
+    const keyProvider = context.minimalModelManager?.providers?.[login.keyFrom];
+    const keyName = keyProvider?.name || login.keyFrom;
+    if (!storedKey(context.apiKeys, login.keyFrom)) {
+        vscode.window.showErrorMessage(t('errors.apiKeyLoginNoKey', provider.name, keyName));
+        return false;
+    }
+    const confirm = t('buttons.continue');
+    const choice = await vscode.window.showWarningMessage(
+        t('messages.apiKeyLoginConfirm', provider.name, keyName, login.file), { modal: true }, confirm
+    );
+    if (choice !== confirm) return false;
+
+    const settings = readSettings(login.file);
+    if (!settings) {
+        vscode.window.showErrorMessage(t('errors.apiKeyLoginFailed', login.file));
+        return false;
+    }
+    try {
+        fs.mkdirSync(path.dirname(login.file), { recursive: true });
+        fs.writeFileSync(login.file, JSON.stringify({ ...settings, ...login.settings }, null, 2) + '\n');
+    } catch {
+        vscode.window.showErrorMessage(t('errors.apiKeyLoginFailed', login.file));
+        return false;
+    }
+    vscode.window.showInformationMessage(t('messages.apiKeyLoginEnabled', provider.name, keyName));
+    return true;
 }
 
 /**
@@ -158,11 +268,19 @@ function isAuthError(agentModule, message) {
  */
 function offerLogin(context, provider, toolPath, cwd) {
     const { t } = context;
-    const args = LOGIN_ARGS[provider.agentModule] || [];
+    const args = loginArgs(provider);
     const command = [toolPath, ...args].join(' ');
     const button = t('buttons.loginTerminal');
+    const login = apiKeyLogin(provider);
+    const keyName = login && (context.minimalModelManager?.providers?.[login.keyFrom]?.name || login.keyFrom);
+    const keyButton = login ? t('buttons.useApiKey', keyName) : null;
+    const buttons = keyButton ? [button, keyButton] : [button];
 
-    vscode.window.showErrorMessage(t('errors.agentLogin', provider.name), button).then(async choice => {
+    vscode.window.showErrorMessage(t('errors.agentLogin', provider.name), ...buttons).then(async choice => {
+        if (keyButton && choice === keyButton) {
+            await enableApiKeyLogin(context, provider);
+            return;
+        }
         if (choice !== button) return;
         const folder = cwd && fs.existsSync(cwd) ? cwd : require('os').homedir();
         const opened = await openInTerminal(toolPath, args, folder);
@@ -177,5 +295,6 @@ function offerLogin(context, provider, toolPath, cwd) {
 module.exports = {
     isAuthError,
     offerLogin,
-    openInTerminal
+    openInTerminal,
+    apiKeyEnv
 };

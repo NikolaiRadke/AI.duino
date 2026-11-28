@@ -1,4 +1,6 @@
 # Check of aiduino/extension/out/config/providerConfigs.js
+# - safety: the file stays configuration (no code that could harm users); on pull requests,
+#   security-relevant changes (hostnames, paths, risky CLI options, ...) fail and need a human
 # - structure, ping and OpenRouter catalog checks (no API keys needed)
 # - runs on pull requests and pushes that touch the config, and on demand
 # - the weekly check and fixes are done by the scheduled task "AI.duino Provider-Config Wochencheck",
@@ -12,11 +14,13 @@ on:
     paths:
       - 'aiduino/extension/out/config/providerConfigs.js'
       - 'aiduino/extension/out/config/testProviders.js'
+      - '.github/scripts/check-config-safety.js'
       - '.github/workflows/provider-check.yml'
   pull_request:
     paths:
       - 'aiduino/extension/out/config/providerConfigs.js'
       - 'aiduino/extension/out/config/testProviders.js'
+      - '.github/scripts/check-config-safety.js'
       - '.github/workflows/provider-check.yml'
 
 permissions:
@@ -26,16 +30,33 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
+
+      - name: Safety check
+        shell: bash
+        run: |
+          npm install --no-save --silent --prefix "$RUNNER_TEMP/acorn" acorn@8
+          export ACORN_PATH="$RUNNER_TEMP/acorn/node_modules/acorn"
+          BASE_ARGS=()
+          if [ -n "${{ github.base_ref }}" ]; then
+            git fetch --depth=1 origin "${{ github.base_ref }}"
+            if git show FETCH_HEAD:aiduino/extension/out/config/providerConfigs.js > "$RUNNER_TEMP/base-config.js"; then
+              BASE_ARGS=(--base "$RUNNER_TEMP/base-config.js")
+            fi
+          fi
+          node .github/scripts/check-config-safety.js "${BASE_ARGS[@]}" | tee "$RUNNER_TEMP/safety-report.txt"
 
       - name: Run provider tests
+        if: success() || failure()
         working-directory: aiduino/extension/out/config
         run: node testProviders.js --ci --report "$RUNNER_TEMP/provider-report.md"
 
       - name: Job summary
         if: always()
-        run: cat "$RUNNER_TEMP/provider-report.md" >> "$GITHUB_STEP_SUMMARY" || true
+        run: |
+          { echo '### Safety check'; echo '```'; cat "$RUNNER_TEMP/safety-report.txt" 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/provider-report.md" >> "$GITHUB_STEP_SUMMARY" || true

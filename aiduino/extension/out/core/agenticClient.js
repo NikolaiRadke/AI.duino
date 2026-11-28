@@ -17,6 +17,7 @@ const os = require('os');
 const TokenManager = require('./tokenManager');
 const shared = require('../shared');
 const agentLogin = require('../utils/agentLogin');
+const cliSupport = require('../localProviders/processProviders/cliSupport');
 
 const AIDUINO_DIR = path.join(os.homedir(), '.aiduino');
 const SESSIONS_FILE = path.join(AIDUINO_DIR, '.aiduino-sessions.json');
@@ -135,6 +136,9 @@ class AgenticClient {
         }
         this.lastSessionId = null;
 
+        // Config block and environment for the module (older modules ignore the extra argument)
+        const run = { provider, env: agentLogin.apiKeyEnv(provider, context.apiKeys) };
+
         let result;
         try {
             result = await agent.executeCommand(
@@ -144,13 +148,17 @@ class AgenticClient {
                 sessionId, 
                 workspacePath, 
                 options.agenticMode || false,
-                selectedModel
+                selectedModel,
+                run
             );
         } catch (error) {
             // Stale session: clear it and retry without session ID
-            const staleSession = typeof agent.isStaleSession === 'function'
-                ? agent.isStaleSession(error.message)
-                : (error.message || '').includes('session ID');
+            const fromConfig = cliSupport.matches(provider.cli, 'sessionNotFound', error.message);
+            const staleSession = fromConfig !== null
+                ? fromConfig
+                : typeof agent.isStaleSession === 'function'
+                    ? agent.isStaleSession(error.message)
+                    : (error.message || '').includes('session ID');
             if (sessionId && staleSession) {
                 this.sessions.delete(sessionKey);
                 this.saveSessions();
@@ -161,7 +169,8 @@ class AgenticClient {
                     null,           // no session ID on retry
                     workspacePath, 
                     options.agenticMode || false,
-                    selectedModel
+                    selectedModel,
+                    run
                 );
             } else {
                 throw this.markAuthError(error, provider, toolPath, workspacePath, context);
@@ -201,7 +210,10 @@ class AgenticClient {
      * @returns {Error} The error
      */
     markAuthError(error, provider, toolPath, workspacePath, context) {
-        if (agentLogin.isAuthError(provider.agentModule, error?.message)) {
+        // An option the CLI does not know: most likely an outdated CLI
+        const tooOld = cliSupport.tooOldError(provider, error, context.t);
+        if (tooOld) return tooOld;
+        if (agentLogin.isAuthError(provider.agentModule, error?.message, provider)) {
             error.type = 'AGENT_AUTH';
             agentLogin.offerLogin(context, provider, toolPath, workspacePath);
         }
@@ -249,6 +261,10 @@ class AgenticClient {
     getAgent(modelId, provider) {
         if (!this.agents[modelId]) {
             const agentModule = provider.agentModule || modelId;
+            // The name comes from the (remote) config and ends up in require()
+            if (!cliSupport.isValidModuleName(agentModule)) {
+                throw new Error(`Agent module not found: ${agentModule}`);
+            }
             try {
                 this.agents[modelId] = require(`../localProviders/processProviders/${agentModule}`);
             } catch (error) {

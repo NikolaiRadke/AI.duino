@@ -65,7 +65,7 @@ your_provider: {
 */
 
 // Version
-const CONFIG_VERSION = '231126'; 
+const CONFIG_VERSION = '281126'; 
 const REMOTE_CONFIG_URL = 'https://raw.githubusercontent.com/NikolaiRadke/AI.duino/refs/heads/main/aiduino/extension/out/config/providerConfigs.js';
 
 // All AI provider configurations
@@ -965,6 +965,19 @@ const PROVIDER_CONFIGS = {
                 return args;
             }
         },        
+        // Start options as data: a changed CLI is fixed by a config update (AI.duino ≥ 2.9.0, see cliSupport.js)
+        cli: {
+            args: {
+                chat: ['--print', '--dangerously-skip-permissions', '--output-format', 'json'],
+                agentic: ['--dangerously-skip-permissions', '--output-format', 'json'],
+                model: ['--model', '{model}'],
+                resume: ['--resume', '{session}'],
+                prompt: ['{prompt}']
+            },
+            sessionNotFound: 'no conversation found|session ID',
+            authError: '/login|not logged in|login expired|oauth|authentication_(error|failed)|invalid api key',
+            loginArgs: []
+        },
         prices: {
             input: 0.0,
             output: 0.0
@@ -1015,6 +1028,21 @@ const PROVIDER_CONFIGS = {
                 return args;
             }
         },
+        // Start options as data: a changed CLI is fixed by a config update (AI.duino ≥ 2.9.0, see cliSupport.js)
+        cli: {
+            args: {
+                chat: ['exec', '--json', '--skip-git-repo-check', '--color', 'never'],
+                agentic: ['exec', '--json', '--skip-git-repo-check', '--color', 'never', '--sandbox', 'workspace-write'],
+                model: ['--model', '{model}'],
+                resume: ['resume', '{session}'],
+                prompt: ['-']
+            },
+            stdin: '{prompt}',
+            sessionNotFound: 'no (conversation|session|thread|rollout) found|not found',
+            authError: '401|unauthori[sz]ed|not logged in|login required|api key|oauth|refresh|expired',
+            loginArgs: ['login'],
+            modelsCommand: { args: ['debug', 'models'], format: 'codex-json' }
+        },
         prices: {
             input: 0.0,
             output: 0.0
@@ -1061,6 +1089,20 @@ const PROVIDER_CONFIGS = {
                 return args;
             }
         },        
+        // Start options as data: a changed CLI is fixed by a config update (AI.duino ≥ 2.9.0, see cliSupport.js)
+        cli: {
+            args: {
+                chat: ['-p', '--output', 'streaming', '--trust', '--output-dir', '{runDir}'],
+                agentic: ['-p', '--output', 'streaming', '--trust', '--output-dir', '{runDir}', '--auto-approve'],
+                resume: ['--resume', '{session}']
+            },
+            stdin: '{prompt}',
+            sessionNotFound: 'session.*not found|no session',
+            authError: '401|unauthori[sz]ed|api key|setup|credential|login',
+            loginArgs: ['--setup'],
+            minVersion: '3.0.0',
+            updateHint: 'uv tool upgrade mistral-vibe'
+        },
         prices: {
             input: 0.0,
             output: 0.0
@@ -1105,6 +1147,21 @@ const PROVIDER_CONFIGS = {
                 return args;
             }
         },        
+        // Start options as data: a changed CLI is fixed by a config update (AI.duino ≥ 2.9.0, see cliSupport.js)
+        cli: {
+            args: {
+                chat: ['run', '--format', 'json'],
+                agentic: ['run', '--format', 'json'],
+                model: ['--model', '{model}'],
+                resume: ['--session', '{session}']
+            },
+            stdin: '{prompt}',
+            sessionNotFound: 'session not found',
+            authError: '401|unauthori[sz]ed|api key|authenticat|oauth|credential|log ?in|ProviderAuthError',
+            loginArgs: ['auth', 'login'],
+            // Used once modelDiscovery.enabled is true
+            modelsCommand: { args: ['models', '--verbose'], format: 'opencode-verbose' }
+        },
         prices: {
             input: 0.0,
             output: 0.0
@@ -1112,7 +1169,7 @@ const PROVIDER_CONFIGS = {
     },
 
     geminicli: {
-        name: 'Gemini CLI (≥ v2.6.0)',
+        name: 'Gemini CLI (API key only)',  // Google ended Gemini CLI for free, Pro and Ultra accounts on June 18, 2026; successor: Antigravity CLI
         icon: '💎',
         color: '#4285F4',
         type: 'local',
@@ -1152,6 +1209,78 @@ const PROVIDER_CONFIGS = {
                 return args;
             }
         },
+        // Start options as data: a changed CLI is fixed by a config update (AI.duino ≥ 2.9.0, see cliSupport.js)
+        cli: {
+            args: {
+                chat: ['-p', '{prompt}', '--output-format', 'json'],
+                agentic: ['-p', '{prompt}', '--output-format', 'json', '--approval-mode', 'yolo'],
+                model: ['--model', '{model}'],
+                order: ['model', 'base']
+            },
+            authError: '401|unauthori[sz]ed|api key|authenticat|oauth|credential|log ?in',
+            loginArgs: []
+        },
+        prices: {
+            input: 0.0,
+            output: 0.0
+        }
+    },
+
+    antigravity: {
+        name: 'Antigravity CLI (≥ v2.9.0)',
+        icon: '🪐',
+        color: '#4285F4',
+        type: 'local',
+        agentModule: 'antigravity',
+        persistent: true,
+        keyFile: '.aiduino-antigravity-path',
+        keyPrefix: '',
+        keyMinLength: 3,  // Min length for 'agy'
+        apiKeyUrl: 'https://antigravity.google/docs/cli/',
+        fallback: 'antigravity-local',
+        modelDiscovery: {
+            // Models come from 'agy models' (cli.modelsCommand); without a selection agy uses its own default
+            cliDefault: true,
+            enabled: true,
+            staticModels: []
+        },
+        processConfig: {
+            command: 'agy',
+            buildPrompt: (prompt, context) => {
+                return prompt;
+            },
+            buildArgs: (prompt, context, modelId) => {
+                return ['--output-format', 'stream-json', '--input-format', 'stream-json'];
+            }
+        },
+        // Start options as data: a changed CLI is fixed by a config update (see cliSupport.js)
+        cli: {
+            args: {
+                chat: ['--output-format', 'stream-json', '--input-format', 'stream-json'],
+                agentic: ['--output-format', 'stream-json', '--input-format', 'stream-json', '--dangerously-skip-permissions'],
+                model: ['--model', '{model}'],
+                resume: ['--conversation', '{session}']
+            },
+            stdin: '{"event":"user","message":{"content":{promptJson}}}\n',
+            sessionNotFound: 'conversation .*not found',
+            authError: 'authenticat|log ?in|oauth|credential|401|unauthori[sz]ed|GEMINI_API_KEY',
+            loginArgs: [],
+            minVersion: '1.5.8',
+            updateHint: 'agy update',
+            candidates: {
+                unix: ['{home}/.local/bin/{exe}', '/usr/local/bin/{exe}', '/opt/homebrew/bin/{exe}'],
+                windows: ['{localAppData}/agy/bin/{exe}', '{home}/.local/bin/{exe}']
+            },
+            modelsCommand: { args: ['models'], format: 'lines' },
+            // Login with a Gemini API key instead of a Google account (agy reads the key only from
+            // GEMINI_API_KEY and only with modelProvider 'gemini' in its settings)
+            apiKeyLogin: {
+                keyFrom: 'gemini',
+                env: 'GEMINI_API_KEY',
+                settingsFile: '{home}/.gemini/antigravity-cli/settings.json',
+                settings: { modelProvider: 'gemini' }
+            }
+        },
         prices: {
             input: 0.0,
             output: 0.0
@@ -1186,6 +1315,17 @@ const PROVIDER_CONFIGS = {
                 const args = [];
                 args.push(prompt);
                 return args;
+            }
+        },
+        // Start options as data: a changed CLI is fixed by a config update (AI.duino ≥ 2.9.0, see cliSupport.js)
+        cli: {
+            args: {
+                chat: [
+                    '--system',
+                    'You are a helpful coding assistant for Arduino projects. Answer questions directly and concisely in German. If you need additional context, you CAN use tools to READ files from the workspace. However, you MUST NOT edit, modify, create, or write any files. Focus on providing clear explanations based on the information available to you.',
+                    '--non-interactive', '{prompt}'
+                ],
+                agentic: ['--non-interactive', '{prompt}']
             }
         },
         prices: {
@@ -1335,8 +1475,26 @@ const PROVIDER_CONFIGS = {
     }
 };  
     
+// Data that is not about one provider but may change without a release (AI.duino ≥ 2.9.0,
+// see utils/runtimeConfig.js). Older versions ignore this export. Empty lists keep the built-in defaults.
+const RUNTIME_CONFIG = {
+    // Extra phrases of retired models or endpoints; an error containing one offers a config update
+    deprecationKeywords: [],
+    // Arduino IDE log lines that carry the selected board (first group = FQBN), in order of priority
+    boardLogPatterns: [
+        'Starting language server:\\s*([^\\s\\n]+)',
+        'Failed to get debug config:\\s*([^,\\s\\n]+)'
+    ],
+    // Paths checked before the built-in ones. Placeholders: {home}, {appData}, {localAppData},
+    // {programFiles}, {appRoot}, {execDir}, {exe}
+    ideLogDirs: { linux: [], darwin: [], win32: [] },
+    arduinoCliPaths: { linux: [], darwin: [], win32: [] },
+    arduinoCliConfigs: { linux: [], darwin: [], win32: [] }
+};
+
 module.exports = {
     PROVIDER_CONFIGS,
     CONFIG_VERSION,
-    REMOTE_CONFIG_URL
+    REMOTE_CONFIG_URL,
+    RUNTIME_CONFIG
 };

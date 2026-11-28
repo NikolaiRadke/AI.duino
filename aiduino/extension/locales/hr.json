@@ -74,7 +74,11 @@
     "highCostWarning": "Procijenjena cijena (bez odgovora): ${0} sa {1}. Nastaviti?",
     "codeApplied": "Kod je primijenjen",
     "nodePathSaved": "Node.js putanja je spremljena",
-    "loginCommandCopied": "Terminal nije pronađen. Naredba za prijavu je kopirana: {0}"
+    "loginCommandCopied": "Terminal nije pronađen. Naredba za prijavu je kopirana: {0}",
+    "providerRetired": "{0} više nije dostupan.",
+    "providerRetiredUse": "{0} više nije dostupan. Umjesto toga koristi {1}.",
+    "apiKeyLoginConfirm": "{0} će se prijavljivati tvojim {1} API ključem umjesto računom. AI.duino za to mijenja {2}, pa to vrijedi i izvan AI.duina.",
+    "apiKeyLoginEnabled": "{0} sada koristi tvoj {1} API ključ."
   },
   "buttons": {
     "chooseModel": "Odaberite AI model",
@@ -118,7 +122,8 @@
     "configureNodePath": "Konfiguriraj Node.js putanju",
     "enterNodePath": "Unesi Node.js v20+ putanju",
     "testProviders": "Testiraj pružatelje",
-    "loginTerminal": "Prijava u terminalu"
+    "loginTerminal": "Prijava u terminalu",
+    "useApiKey": "Koristi {0} API ključ"
   },
   "descriptions": {
     "improveCodeSelected": "Optimiziraj označeni kod",
@@ -152,7 +157,8 @@
   },
   "labels": {
     "active": "Aktivno",
-    "aiHints": "AI savjeti"
+    "aiHints": "AI savjeti",
+    "retired": "Ukinuto"
   },
   "prompts": {
     "enterApiKey": "Unesite {0} API ključ",
@@ -261,7 +267,9 @@
     "localProviderNotFound": "{0} nije pronađen na '{1}'. Molimo konfiguriranje ispravnu putanju preko 'Unesite API ključ'.",
     "localProviderNotRunning": "Ne radi. Molimo pokrenite.",
     "localProviderTimeout": "Sesija je istekla",
-    "agentLogin": "{0} zahtijeva ponovnu prijavu."
+    "agentLogin": "{0} zahtijeva ponovnu prijavu.",
+    "apiKeyLoginNoKey": "{0} treba tvoj {1} API ključ, ali u AI.duinu nije spremljen nijedan. Najprije ga postavi za {1}.",
+    "apiKeyLoginFailed": "{0} nije moguće promijeniti. Provjeri datoteku."
   },
   "statusBar": {
     "tooltip": "AI.duino : {0}\nDanas: {1} Tokens{2}\nInput: {3} | Output: {4}\nKlik za izbornik • Ctrl+Shift+C • Desni klik za promjenu",

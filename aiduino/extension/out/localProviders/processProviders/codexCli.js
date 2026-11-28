@@ -6,6 +6,7 @@
 'use strict';
 
 const { executeProcessProvider, cleanProcessOutput } = require('./processProvider');
+const cliSupport = require('./cliSupport');
 
 /**
  * Build CLI arguments
@@ -141,14 +142,18 @@ async function executeCommand(
     sessionId = null,
     workspacePath = null,
     agenticMode = false,
-    modelId = null
+    modelId = null,
+    run = {}
 ) {
     const { t } = context;
-    const args = buildArgs(prompt, sessionId, agenticMode, modelId);
+    const cli = run.provider?.cli;
+    const args = cliSupport.buildArgs(cli, { prompt, sessionId, agenticMode, modelId })
+        || buildArgs(prompt, sessionId, agenticMode, modelId);
 
-    const options = workspacePath
-        ? { cwd: workspacePath, input: prompt }
-        : { input: prompt };
+    const options = workspacePath ? { cwd: workspacePath } : {};
+    const input = cliSupport.stdinInput(cli, prompt, prompt);
+    if (input !== null) options.input = input;
+    if (run.env) options.env = run.env;
 
     return executeProcessProvider(
         toolPath,
