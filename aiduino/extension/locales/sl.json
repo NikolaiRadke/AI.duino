@@ -74,7 +74,11 @@
     "highCostWarning": "Ocenjeni stroški (brez odgovora): ${0} z {1}. Nadaljuj?",
     "codeApplied": "Koda je bila uporabljena",
     "nodePathSaved": "Pot Node.js je bila shranjena",
-    "loginCommandCopied": "Terminala ni bilo mogoče najti. Ukaz za prijavo je kopiran: {0}"
+    "loginCommandCopied": "Terminala ni bilo mogoče najti. Ukaz za prijavo je kopiran: {0}",
+    "providerRetired": "{0} ni več na voljo.",
+    "providerRetiredUse": "{0} ni več na voljo. Namesto tega uporabi {1}.",
+    "apiKeyLoginConfirm": "{0} se bo prijavljal s tvojim API ključem {1} namesto z računom. AI.duino zato spremeni {2}, zato to velja tudi zunaj AI.duino.",
+    "apiKeyLoginEnabled": "{0} zdaj uporablja tvoj API ključ {1}."
   },
   "buttons": {
     "chooseModel": "Izbira AI modela",
@@ -118,7 +122,8 @@
     "configureNodePath": "Konfiguriraj pot Node.js",
     "enterNodePath": "Vnesi pot Node.js v20+",
     "testProviders": "Testiraj ponudnike",
-    "loginTerminal": "Prijava v terminalu"
+    "loginTerminal": "Prijava v terminalu",
+    "useApiKey": "Uporabi API ključ {0}"
   },
   "descriptions": {
     "improveCodeSelected": "Optimizacija označene kode",
@@ -152,7 +157,8 @@
   },
   "labels": {
     "active": "Aktiven",
-    "aiHints": "AI namigi"
+    "aiHints": "AI namigi",
+    "retired": "Ukinjeno"
   },
   "prompts": {
     "enterApiKey": "Vnos {0} API ključa",
@@ -261,7 +267,9 @@
     "localProviderNotFound": "{0} ni najden na '{1}'. Prosim konfigurirajte pravilno pot preko 'Vnesite API ključ'.",
     "localProviderNotRunning": "Se ne izvaja. Prosim zaženite.",
     "localProviderTimeout": "Seja je potekla",
-    "agentLogin": "{0} zahteva ponovno prijavo."
+    "agentLogin": "{0} zahteva ponovno prijavo.",
+    "apiKeyLoginNoKey": "{0} potrebuje tvoj API ključ {1}, vendar v AI.duino ni shranjen noben. Najprej ga nastavi za {1}.",
+    "apiKeyLoginFailed": "{0} ni bilo mogoče spremeniti. Preveri datoteko."
   },
   "statusBar": {
     "tooltip": "AI.duino : {0}\nDanes: {1} Žetonov{2}\nVhod: {3} | Izhod: {4}\nKlik za meni • Ctrl+Shift+C • Desni klik za preklop",

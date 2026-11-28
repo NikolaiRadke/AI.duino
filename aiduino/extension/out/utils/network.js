@@ -96,23 +96,26 @@ async function testNetworkConnectivity(context) {
 /**
  * Open API key URL for the specified model
  * @param {string} modelId - Model identifier
+ * @param {Object} context - Extension context (t, minimalModelManager); the URL comes from
+ *                           apiKeyUrl in providerConfigs.js, so it stays current with config updates
  */
-function openApiKeyUrl(modelId) {
+function openApiKeyUrl(modelId, context = {}) {
     const urls = {
         claude: 'https://console.anthropic.com/api-keys',
         chatgpt: 'https://platform.openai.com/api-keys',
-        gemini: 'https://makersuite.google.com/app/apikey',
+        gemini: 'https://aistudio.google.com/apikey',
         mistral: 'https://console.mistral.ai/',
         groq: 'https://console.groq.com/keys',
         perplexity: 'https://www.perplexity.ai/settings/api',
         cohere: 'https://dashboard.cohere.ai/api-keys'
     };
     
-    const url = urls[modelId];
+    const fromConfig = context.minimalModelManager?.providers?.[modelId]?.apiKeyUrl;
+    const url = typeof fromConfig === 'string' && fromConfig.startsWith('https://') ? fromConfig : urls[modelId];
     if (url) {
         vscode.env.openExternal(vscode.Uri.parse(url));
-    } else {
-        vscode.window.showWarningMessage(t('errors.noApiKeyUrl', modelId));
+    } else if (context.t) {
+        vscode.window.showWarningMessage(context.t('errors.noApiKeyUrl', modelId));
     }
 }
 

@@ -74,7 +74,11 @@
     "highCostWarning": "Coût estimé (sans réponse) : ${0} avec {1}. Continuer ?",
     "codeApplied": "Code appliqué",
     "nodePathSaved": "Chemin Node.js enregistré",
-    "loginCommandCopied": "Aucun terminal trouvé. La commande de connexion a été copiée : {0}"
+    "loginCommandCopied": "Aucun terminal trouvé. La commande de connexion a été copiée : {0}",
+    "providerRetired": "{0} n'est plus disponible.",
+    "providerRetiredUse": "{0} n'est plus disponible. Utilise {1} à la place.",
+    "apiKeyLoginConfirm": "{0} se connectera avec ta clé API {1} au lieu d'un compte. Pour cela, AI.duino modifie {2} ; cela s'applique donc aussi en dehors d'AI.duino.",
+    "apiKeyLoginEnabled": "{0} utilise maintenant ta clé API {1}."
   },
   "buttons": {
     "chooseModel": "Choisir le modèle IA",
@@ -118,7 +122,8 @@
     "configureNodePath": "Configurer le chemin Node.js",
     "enterNodePath": "Entrer le chemin Node.js v20+",
     "testProviders": "Tester les fournisseurs",
-    "loginTerminal": "Se connecter dans un terminal"
+    "loginTerminal": "Se connecter dans un terminal",
+    "useApiKey": "Utiliser la clé API {0}"
   },
   "descriptions": {
     "improveCodeSelected": "Optimiser le code sélectionné",
@@ -152,7 +157,8 @@
   },
   "labels": {
     "active": "Actif",
-    "aiHints": "CONSEILS IA"
+    "aiHints": "CONSEILS IA",
+    "retired": "Abandonné"
   },
   "prompts": {
     "enterApiKey": "Entrer la clé API {0}",
@@ -261,7 +267,9 @@
     "localProviderNotFound": "{0} introuvable à '{1}'. Veuillez configurer le chemin correct via 'Saisir la clé API'.",
     "localProviderNotRunning": "N'est pas en cours d'exécution. Veuillez démarrer.",
     "localProviderTimeout": "Session expirée",
-    "agentLogin": "{0} demande une nouvelle connexion."
+    "agentLogin": "{0} demande une nouvelle connexion.",
+    "apiKeyLoginNoKey": "{0} a besoin de ta clé API {1}, mais aucune n'est enregistrée dans AI.duino. Configure-la d'abord pour {1}.",
+    "apiKeyLoginFailed": "Impossible de modifier {0}. Vérifie le fichier."
   },
   "statusBar": {
     "tooltip": "AI.duino  : {0}\nAujourd'hui : {1} Tokens{2}\nEntrée : {3} | Sortie : {4}\nClic pour menu • Ctrl+Maj+C • Clic droit pour changer",

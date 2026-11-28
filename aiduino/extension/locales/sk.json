@@ -74,7 +74,11 @@
     "highCostWarning": "Odhadované náklady (bez odpovede): ${0} s {1}. Pokračovať?",
     "codeApplied": "Kód bol použitý",
     "nodePathSaved": "Cesta k Node.js bola uložená",
-    "loginCommandCopied": "Terminál sa nenašiel. Prihlasovací príkaz bol skopírovaný: {0}"
+    "loginCommandCopied": "Terminál sa nenašiel. Prihlasovací príkaz bol skopírovaný: {0}",
+    "providerRetired": "{0} už nie je k dispozícii.",
+    "providerRetiredUse": "{0} už nie je k dispozícii. Použi namiesto toho {1}.",
+    "apiKeyLoginConfirm": "{0} sa bude prihlasovať tvojím API kľúčom {1} namiesto účtu. AI.duino na to zmení {2}, takže to platí aj mimo AI.duino.",
+    "apiKeyLoginEnabled": "{0} teraz používa tvoj API kľúč {1}."
   },
   "buttons": {
     "chooseModel": "Výber AI modelu",
@@ -118,7 +122,8 @@
     "configureNodePath": "Konfigurovať cestu k Node.js",
     "enterNodePath": "Zadať cestu k Node.js v20+",
     "testProviders": "Testovať poskytovateľov",
-    "loginTerminal": "Prihlásiť sa v termináli"
+    "loginTerminal": "Prihlásiť sa v termináli",
+    "useApiKey": "Použiť API kľúč {0}"
   },
   "descriptions": {
     "improveCodeSelected": "Optimalizácia označeného kódu",
@@ -152,7 +157,8 @@
   },
   "labels": {
     "active": "Aktívny",
-    "aiHints": "AI tipy"
+    "aiHints": "AI tipy",
+    "retired": "Ukončené"
   },
   "prompts": {
     "enterApiKey": "Zadanie {0} API kľúča",
@@ -261,7 +267,9 @@
     "localProviderNotFound": "{0} nenájdený na '{1}'. Prosím nakonfigurujte správnu cestu cez 'Zadať API kľúč'.",
     "localProviderNotRunning": "Nebeží. Prosím spustite.",
     "localProviderTimeout": "Relácia vypršala",
-    "agentLogin": "{0} vyžaduje nové prihlásenie."
+    "agentLogin": "{0} vyžaduje nové prihlásenie.",
+    "apiKeyLoginNoKey": "{0} potrebuje tvoj API kľúč {1}, ale v AI.duino nie je uložený žiadny. Najprv ho nastav pre {1}.",
+    "apiKeyLoginFailed": "{0} sa nepodarilo zmeniť. Skontroluj súbor."
   },
   "statusBar": {
     "tooltip": "AI.duino : {0}\nDnes: {1} Tokens{2}\nVstup: {3} | Výstup: {4}\nKlik pre menu • Ctrl+Shift+C • Pravý klik na prepnutie",

@@ -74,7 +74,11 @@
     "highCostWarning": "Paredzamās izmaksas (bez atbildes): ${0} ar {1}. Turpināt?",
     "codeApplied": "Kods ir piemērots",
     "nodePathSaved": "Node.js ceļš ir saglabāts",
-    "loginCommandCopied": "Termināls netika atrasts. Pieteikšanās komanda nokopēta: {0}"
+    "loginCommandCopied": "Termināls netika atrasts. Pieteikšanās komanda nokopēta: {0}",
+    "providerRetired": "{0} vairs nav pieejams.",
+    "providerRetiredUse": "{0} vairs nav pieejams. Tā vietā izmanto {1}.",
+    "apiKeyLoginConfirm": "{0} pieteiksies ar tavu {1} API atslēgu konta vietā. Šim nolūkam AI.duino maina {2}, tāpēc tas attiecas arī ārpus AI.duino.",
+    "apiKeyLoginEnabled": "{0} tagad izmanto tavu {1} API atslēgu."
   },
   "buttons": {
     "chooseModel": "Izvēlēties AI modeli",
@@ -118,7 +122,8 @@
     "configureNodePath": "Konfigurēt Node.js ceļu",
     "enterNodePath": "Ievadīt Node.js v20+ ceļu",
     "testProviders": "Testēt nodrošinātājus",
-    "loginTerminal": "Pieteikties terminālī"
+    "loginTerminal": "Pieteikties terminālī",
+    "useApiKey": "Izmantot {0} API atslēgu"
   },
   "descriptions": {
     "improveCodeSelected": "Optimizēt iezīmēto kodu",
@@ -152,7 +157,8 @@
   },
   "labels": {
     "active": "Aktīvs",
-    "aiHints": "AI padomi"
+    "aiHints": "AI padomi",
+    "retired": "Pārtraukts"
   },
   "prompts": {
     "enterApiKey": "Ievadiet {0} API atslēgu",
@@ -261,7 +267,9 @@
     "localProviderNotFound": "{0} nav atrasts '{1}'. Lūdzu konfigurējiet pareizo ceļu caur 'Ievadīt API atslēgu'.",
     "localProviderNotRunning": "Nedarbojas. Lūdzu palaidiet.",
     "localProviderTimeout": "Sesija beigusies",
-    "agentLogin": "{0} nepieciešama jauna pieteikšanās."
+    "agentLogin": "{0} nepieciešama jauna pieteikšanās.",
+    "apiKeyLoginNoKey": "{0} vajag tavu {1} API atslēgu, bet AI.duino tāda nav saglabāta. Vispirms iestati to priekš {1}.",
+    "apiKeyLoginFailed": "Neizdevās mainīt {0}. Lūdzu, pārbaudi failu."
   },
   "statusBar": {
     "tooltip": "AI.duino : {0}\nŠodien: {1} Žetoni{2}\nIevade: {3} | Izvade: {4}\nKlikšķis izvēlnei • Ctrl+Shift+C • Labais klikšķis pārslēgšanai",

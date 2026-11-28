@@ -67,6 +67,10 @@ async function switchModel(context) {
                 description: modelId === currentModel ? '✔ ' + t('labels.active') : currentModelInfo.name,
                 value: modelId
             };
+            // Retired providers (config field 'retired') stay selectable but are marked
+            if (provider.retired) {
+                item.description = `${t('labels.retired')} · ${item.description}`;
+            }
     
             if (provider.type === 'local') {
                 // Separate agentic local providers (processConfig) from HTTP providers (httpConfig)
@@ -117,6 +121,7 @@ async function switchModel(context) {
             fileManager.saveSelectedModel(selected.value);
             
             const provider = minimalModelManager.providers[selected.value];
+            showRetiredNotice(provider, minimalModelManager.providers, t);
             
             // Check if model selection is enabled
             // Only for: API providers with modelDiscovery OR marketplace providers with requiresModelSelection
@@ -321,6 +326,21 @@ async function autoDetectLocalProvider(modelId, providers, manualUrl = null) {
 }
 
 /**
+ * Tell the user that a provider was retired (config field 'retired': {replacement})
+ * @param {Object} provider - Provider config
+ * @param {Object} providers - All provider configs
+ * @param {Function} t - Translation function
+ */
+function showRetiredNotice(provider, providers, t) {
+    if (!provider?.retired) return;
+    const replacement = providers[provider.retired.replacement];
+    const message = replacement
+        ? t('messages.providerRetiredUse', provider.name, replacement.name)
+        : t('messages.providerRetired', provider.name);
+    vscode.window.showWarningMessage(message);
+}
+
+/**
  * Test HTTP provider connection
  * @param {string} url - URL to test
  * @param {Object} provider - Provider configuration
@@ -344,6 +364,9 @@ async function showModelSelectionPicker(provider, t, apiKey = null, modelId = nu
     // For local providers with staticModels, use them directly (no API discovery possible)
     if (provider.type === 'local' && provider.modelDiscovery?.staticModels && !provider.httpConfig) {
         models = provider.modelDiscovery.staticModels;
+        // CLIs with cli.modelsCommand report their models themselves
+        const cliModels = require('../localProviders/processProviders/cliModels');
+        models = cliModels.merge(models, await cliModels.listModels(provider, apiKey));
     }
     // For API providers, try dynamic model discovery
     else if (apiKey && provider.modelDiscovery?.enabled) {

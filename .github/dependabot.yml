@@ -1,0 +1,7 @@
+# Keeps the GitHub Actions of the workflows current (AI.duino itself has no npm dependencies)
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

@@ -74,7 +74,11 @@
     "highCostWarning": "预估成本（不含响应）：${0}（使用{1}）。继续？",
     "codeApplied": "代码已应用",
     "nodePathSaved": "Node.js路径已保存",
-    "loginCommandCopied": "未找到终端。登录命令已复制：{0}"
+    "loginCommandCopied": "未找到终端。登录命令已复制：{0}",
+    "providerRetired": "{0} 已不再可用。",
+    "providerRetiredUse": "{0} 已不再可用。请改用 {1}。",
+    "apiKeyLoginConfirm": "{0} 将使用你的 {1} API 密钥而不是账户登录。为此 AI.duino 会修改 {2}，因此在 AI.duino 之外同样生效。",
+    "apiKeyLoginEnabled": "{0} 现在使用你的 {1} API 密钥。"
   },
   "buttons": {
     "chooseModel": "选择AI模型",
@@ -118,7 +122,8 @@
     "configureNodePath": "配置Node.js路径",
     "enterNodePath": "输入Node.js v20+路径",
     "testProviders": "测试提供商",
-    "loginTerminal": "在终端中登录"
+    "loginTerminal": "在终端中登录",
+    "useApiKey": "使用 {0} API 密钥"
   },
   "descriptions": {
     "improveCodeSelected": "优化选定的代码",
@@ -152,7 +157,8 @@
   },
   "labels": {
     "active": "活动",
-    "aiHints": "AI提示"
+    "aiHints": "AI提示",
+    "retired": "已停用"
   },
   "prompts": {
     "enterApiKey": "输入{0} API密钥",
@@ -261,7 +267,9 @@
     "localProviderNotFound": "在'{1}'未找到{0}。请通过'输入API密钥'配置正确路径。",
     "localProviderNotRunning": "未运行。请启动。",
     "localProviderTimeout": "会话已过期",
-    "agentLogin": "{0} 需要重新登录。"
+    "agentLogin": "{0} 需要重新登录。",
+    "apiKeyLoginNoKey": "{0} 需要你的 {1} API 密钥，但 AI.duino 中没有保存。请先为 {1} 设置。",
+    "apiKeyLoginFailed": "无法修改 {0}。请检查该文件。"
   },
   "statusBar": {
     "tooltip": "AI.duino：{0}\n今日：{1} Tokens{2}\n输入：{3} | 输出：{4}\n点击打开菜单 • Ctrl+Shift+C • 右键切换",

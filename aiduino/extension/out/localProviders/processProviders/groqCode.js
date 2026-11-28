@@ -6,6 +6,7 @@
  */
 
 const { executeProcessProvider } = require('./processProvider');
+const cliSupport = require('./cliSupport');
 const { fileExists, loadNodePath } = require('../../utils/fileManager');
 
 /**
@@ -54,9 +55,11 @@ function extractResponse(stdout) {
  * @param {boolean} agenticMode - If true, allow file editing
  * @returns {Promise<string>} Raw output from Groq Code CLI
  */
-async function executeCommand(toolPath, prompt, context, sessionId = null, workspacePath = null, agenticMode = false) {
+async function executeCommand(toolPath, prompt, context, sessionId = null, workspacePath = null, agenticMode = false, modelId = null, run = {}) {
     const { t } = context;
-    const args = buildArgs(prompt, sessionId, agenticMode);
+    const cli = run.provider?.cli;
+    const args = cliSupport.buildArgs(cli, { prompt, sessionId, agenticMode, modelId: null })
+        || buildArgs(prompt, sessionId, agenticMode);
     
     // Get Node.js v20+ path from fileManager
     const nodePath = loadNodePath();
@@ -82,6 +85,9 @@ async function executeCommand(toolPath, prompt, context, sessionId = null, works
     const finalArgs = [groqPath, ...args];
     
     const options = workspacePath ? { cwd: workspacePath } : {};
+    const input = cliSupport.stdinInput(cli, prompt, null);
+    if (input !== null) options.input = input;
+    if (run.env) options.env = run.env;
     
     return executeProcessProvider(nodePath, finalArgs, 'Groq Code CLI', t, 300000, options);
 }

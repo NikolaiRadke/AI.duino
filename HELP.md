@@ -18,7 +18,13 @@ There are several options that need further explanation. The default values are 
 # FAQ  
 
 ### The Provider isn't working! 
-➡️ That can happen. Providers tend to change the parameters of their models or APIs, and then it no longer works. However, all providers are checked weekly, which is a terrible job.  
+➡️ That can happen. Providers tend to change the parameters of their models or APIs, and then it no longer works. However, all providers are checked weekly, and fixes arrive as a provider config update: accept it when AI.duino offers one.  
+
+### Gemini CLI stopped working. What now?
+➡️ Google ended Gemini CLI for free, Pro and Ultra accounts on June 18, 2026; it only works with a paid Gemini API key. Its successor is **Antigravity CLI** (`agy`, AI.duino V2.9.0 or newer). Install it from https://antigravity.google/docs/cli/ and run `agy` once in a terminal to sign in with your Google account.  
+
+### Can I use Antigravity CLI with a Gemini API key?
+➡️ Yes. Store your Gemini API key in AI.duino (provider **Gemini**). When Antigravity reports a missing login, choose **Use Gemini API key**. AI.duino then sets `"modelProvider": "gemini"` in `~/.gemini/antigravity-cli/settings.json` after asking you, and passes the key to Antigravity. This also applies when you use `agy` outside AI.duino; remove the line from that file to go back to your Google account.  
 
 ### Why can I not select a model for Mistral Vibe, Groq Code CLI, and OpenCode?
 ➡️ These providers do not support model selection via command-line parameters. AI.duino cannot pass a --model flag to them, so no model list is offered. AI.duino uses the CLI default model instead. The model must be configured directly within the CLI tool itself, for example, using the /model command inside an active Mistral Vibe session. 

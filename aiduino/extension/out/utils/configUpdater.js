@@ -10,6 +10,7 @@ const https = require('https');
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
+const runtimeConfig = require('./runtimeConfig');
 
 // Configuration
 const AIDUINO_DIR = path.join(os.homedir(), '.aiduino');
@@ -21,6 +22,16 @@ const BACKUP_SUFFIX = '.backup';
  * @returns {Object} Provider configurations with version info
  */
 function loadProviderConfigs() {
+    const result = loadProviderConfigFiles();
+    runtimeConfig.setRuntimeConfig(result.runtime);
+    return result;
+}
+
+/**
+ * Load the newer of user and plugin config
+ * @returns {Object} {providers, runtime, version, source, path}
+ */
+function loadProviderConfigFiles() {
     const userConfigPath = USER_CONFIG_FILE;
     const pluginConfigPath = path.join(__dirname, '..', 'config', 'providerConfigs.js');
     
@@ -46,6 +57,7 @@ function loadProviderConfigs() {
         console.log(`✓ Using plugin config (${pluginVersion}) - newer than user config (${userVersion})`);
         return {
             providers: pluginConfig.PROVIDER_CONFIGS || {},
+            runtime: pluginConfig.RUNTIME_CONFIG || {},
             version: pluginVersion,
             source: 'plugin',
             path: pluginConfigPath
@@ -54,6 +66,7 @@ function loadProviderConfigs() {
         console.log(`✓ Using user config (${userVersion})`);
         return {
             providers: userConfig.PROVIDER_CONFIGS || {},
+            runtime: userConfig.RUNTIME_CONFIG || {},
             version: userVersion,
             source: 'user',
             path: userConfigPath
@@ -62,6 +75,7 @@ function loadProviderConfigs() {
         console.log(`✓ Using plugin config (${pluginVersion}) - no user config found`);
         return {
             providers: pluginConfig.PROVIDER_CONFIGS || {},
+            runtime: pluginConfig.RUNTIME_CONFIG || {},
             version: pluginVersion,
             source: 'plugin',
             path: pluginConfigPath
@@ -71,6 +85,7 @@ function loadProviderConfigs() {
     // Fallback if no config found
     return {
         providers: {},
+        runtime: {},
         version: '000000',
         source: 'none',
         path: null
@@ -315,7 +330,9 @@ const DEPRECATION_KEYWORDS = [
  */
 function isDeprecationError(message) {
     const text = String(message || '').toLowerCase();
-    return DEPRECATION_KEYWORDS.some(keyword => text.includes(keyword));
+    // RUNTIME_CONFIG.deprecationKeywords extends the built-in list without a release
+    const extra = runtimeConfig.stringList('deprecationKeywords') || [];
+    return [...DEPRECATION_KEYWORDS, ...extra].some(keyword => keyword && text.includes(keyword.toLowerCase()));
 }
 
 /**

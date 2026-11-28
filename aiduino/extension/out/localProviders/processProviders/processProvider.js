@@ -60,7 +60,7 @@ async function executeCommand(toolPath, prompt, context, provider, sessionId = n
  * @param {string} providerName - Provider name for error messages
  * @param {Function} t - Translation function
  * @param {number} timeout - Timeout in milliseconds (default: 300000 = 5 min)
- * @param {Object} options - Additional options (e.g., { cwd: '/path' })
+ * @param {Object} options - Additional options ({ cwd, input, env })
  * @returns {Promise<string>} stdout output
  */
 async function executeProcessProvider(toolPath, args, providerName, t, timeout = 300000, options = {}) {
@@ -72,6 +72,7 @@ async function executeProcessProvider(toolPath, args, providerName, t, timeout =
         const spawnOptions = {
             cwd: options.cwd || process.cwd(),
             stdio: options.input ? ['pipe', 'pipe', 'pipe'] : ['ignore', 'pipe', 'pipe'],
+            ...(options.env ? { env: { ...process.env, ...options.env } } : {}),
             ...(isWindows ? { windowsHide: true } : { detached: true }),
             ...(isWindows && normalizedToolPath.toLowerCase().endsWith('.cmd') ? { shell: true } : {})
         };

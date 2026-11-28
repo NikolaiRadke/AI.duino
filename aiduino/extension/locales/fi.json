@@ -74,7 +74,11 @@
     "highCostWarning": "Arvioitu kustannus (ilman vastausta): ${0} käyttäen {1}. Jatketaanko?",
     "codeApplied": "Koodi on otettu käyttöön",
     "nodePathSaved": "Node.js-polku on tallennettu",
-    "loginCommandCopied": "Päätettä ei löytynyt. Kirjautumiskomento kopioitiin: {0}"
+    "loginCommandCopied": "Päätettä ei löytynyt. Kirjautumiskomento kopioitiin: {0}",
+    "providerRetired": "{0} ei ole enää saatavilla.",
+    "providerRetiredUse": "{0} ei ole enää saatavilla. Käytä sen sijaan {1}.",
+    "apiKeyLoginConfirm": "{0} kirjautuu {1}-API-avaimellasi tilin sijaan. AI.duino muuttaa tätä varten tiedostoa {2}, joten tämä koskee myös AI.duinon ulkopuolella.",
+    "apiKeyLoginEnabled": "{0} käyttää nyt {1}-API-avaintasi."
   },
   "buttons": {
     "chooseModel": "Valitse AI-malli",
@@ -118,7 +122,8 @@
     "configureNodePath": "Määritä Node.js-polku",
     "enterNodePath": "Syötä Node.js v20+ polku",
     "testProviders": "Testaa palveluntarjoajat",
-    "loginTerminal": "Kirjaudu päätteessä"
+    "loginTerminal": "Kirjaudu päätteessä",
+    "useApiKey": "Käytä {0}-API-avainta"
   },
   "descriptions": {
     "improveCodeSelected": "Optimoi valittu koodi",
@@ -152,7 +157,8 @@
   },
   "labels": {
     "active": "Aktiivinen",
-    "aiHints": "AI VINKIT"
+    "aiHints": "AI VINKIT",
+    "retired": "Lopetettu"
   },
   "prompts": {
     "enterApiKey": "Syötä {0} API-avain",
@@ -261,7 +267,9 @@
     "localProviderNotFound": "{0} ei löytynyt osoitteesta '{1}'. Määritä oikea polku 'Syötä API-avain' kautta.",
     "localProviderNotRunning": "Ei käynnissä. Käynnistä.",
     "localProviderTimeout": "Istunto vanhentunut",
-    "agentLogin": "{0} vaatii uuden kirjautumisen."
+    "agentLogin": "{0} vaatii uuden kirjautumisen.",
+    "apiKeyLoginNoKey": "{0} tarvitsee {1}-API-avaimesi, mutta AI.duinoon ei ole tallennettu sellaista. Määritä se ensin {1}:lle.",
+    "apiKeyLoginFailed": "Tiedostoa {0} ei voitu muuttaa. Tarkista tiedosto."
   },
   "statusBar": {
     "tooltip": "AI.duino : {0}\nTänään: {1} Tokenia{2}\nSyöte: {3} | Tuloste: {4}\nKlikkaa valikko • Ctrl+Shift+C • Oikeaklikkaa vaihtaaksesi",

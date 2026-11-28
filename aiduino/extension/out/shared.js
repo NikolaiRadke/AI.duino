@@ -135,7 +135,8 @@ class ArduinoBoardContext {
      * @returns {Object|null} {fqbn, time} with the log timestamp of the line
      */
     extractBoardFromLog(content) {
-        const patterns = [
+        // RUNTIME_CONFIG.boardLogPatterns replaces these when an IDE update changes its log lines
+        const patterns = require('./utils/runtimeConfig').patterns('boardLogPatterns') || [
             /Starting language server:\s*([^\s\n]+)/i,
             /Failed to get debug config:\s*([^,\s\n]+)/i
         ];
@@ -210,6 +211,10 @@ class ArduinoBoardContext {
      * @returns {string} Path to log directory
      */
     getLogDirectory() {
+        // Folders from RUNTIME_CONFIG.ideLogDirs first (IDE updates may move them)
+        const configured = require('./utils/runtimeConfig').platformPaths('ideLogDirs')
+            .find(dir => fs.existsSync(dir));
+        if (configured) return configured;
         const dirs = {
             win32: path.join(os.homedir(), 'AppData', 'Roaming', 'Arduino IDE'),
             darwin: path.join(os.homedir(), 'Library', 'Logs', 'Arduino IDE'),
@@ -562,6 +567,12 @@ function findArduinoCli() {
     const exe = platform === 'win32' ? 'arduino-cli.exe' : 'arduino-cli';
     const bundledRel = path.join('lib', 'backend', 'resources', exe);
     const execDir = path.dirname(process.execPath);
+    // Paths from RUNTIME_CONFIG.arduinoCliPaths first (IDE updates may move the bundled copy)
+    possiblePaths.push(...require('./utils/runtimeConfig').platformPaths('arduinoCliPaths', {
+        appRoot: vscode.env.appRoot || null,
+        execDir,
+        exe
+    }));
     if (vscode.env.appRoot) possiblePaths.push(path.join(vscode.env.appRoot, bundledRel));
     possiblePaths.push(
         path.join(execDir, 'resources', 'app', bundledRel),
@@ -619,6 +630,10 @@ function findArduinoCliConfig() {
     const fs = require('fs');
     const path = require('path');
     const os = require('os');
+    // Paths from RUNTIME_CONFIG.arduinoCliConfigs first
+    const configured = require('./utils/runtimeConfig').platformPaths('arduinoCliConfigs')
+        .find(file => fs.existsSync(file));
+    if (configured) return configured;
     const configFile = path.join(os.homedir(), '.arduinoIDE', 'arduino-cli.yaml');
     return fs.existsSync(configFile) ? configFile : null;
 }

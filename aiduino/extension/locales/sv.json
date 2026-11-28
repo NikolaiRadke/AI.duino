@@ -74,7 +74,11 @@
     "highCostWarning": "Uppskattad kostnad (utan svar): ${0} med {1}. Fortsätt?",
     "codeApplied": "Kod har tillämpats",
     "nodePathSaved": "Node.js-sökväg har sparats",
-    "loginCommandCopied": "Ingen terminal hittades. Inloggningskommandot kopierades: {0}"
+    "loginCommandCopied": "Ingen terminal hittades. Inloggningskommandot kopierades: {0}",
+    "providerRetired": "{0} är inte längre tillgänglig.",
+    "providerRetiredUse": "{0} är inte längre tillgänglig. Använd {1} i stället.",
+    "apiKeyLoginConfirm": "{0} loggar då in med din {1}-API-nyckel i stället för ett konto. AI.duino ändrar {2} för detta, så det gäller även utanför AI.duino.",
+    "apiKeyLoginEnabled": "{0} använder nu din {1}-API-nyckel."
   },
   "buttons": {
     "chooseModel": "Välj AI-modell",
@@ -118,7 +122,8 @@
     "configureNodePath": "Konfigurera Node.js-sökväg",
     "enterNodePath": "Ange Node.js v20+ sökväg",
     "testProviders": "Testa leverantörer",
-    "loginTerminal": "Logga in i en terminal"
+    "loginTerminal": "Logga in i en terminal",
+    "useApiKey": "Använd {0}-API-nyckel"
   },
   "descriptions": {
     "improveCodeSelected": "Optimera vald kod",
@@ -152,7 +157,8 @@
   },
   "labels": {
     "active": "Aktiv",
-    "aiHints": "AI-TIPS"
+    "aiHints": "AI-TIPS",
+    "retired": "Avvecklad"
   },
   "prompts": {
     "enterApiKey": "Ange {0} API-nyckel",
@@ -261,7 +267,9 @@
     "localProviderNotFound": "{0} hittades inte på '{1}'. Vänligen konfigurera rätt sökväg via 'Ange API-nyckel'.",
     "localProviderNotRunning": "Körs inte. Vänligen starta.",
     "localProviderTimeout": "Sessionen har upphört",
-    "agentLogin": "{0} behöver en ny inloggning."
+    "agentLogin": "{0} behöver en ny inloggning.",
+    "apiKeyLoginNoKey": "{0} behöver din {1}-API-nyckel, men ingen är sparad i AI.duino. Ställ in den för {1} först.",
+    "apiKeyLoginFailed": "{0} kunde inte ändras. Kontrollera filen."
   },
   "statusBar": {
     "tooltip": "AI.duino : {0}\nIdag: {1} Tokens{2}\nIndata: {3} | Utdata: {4}\nKlicka för meny • Ctrl+Shift+C • Högerklicka för att byta",

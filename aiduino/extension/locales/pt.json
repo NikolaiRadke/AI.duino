@@ -74,7 +74,11 @@
     "highCostWarning": "Custo estimado (sem resposta): ${0} com {1}. Continuar?",
     "codeApplied": "Código aplicado",
     "nodePathSaved": "Caminho do Node.js salvo",
-    "loginCommandCopied": "Nenhum terminal encontrado. O comando de início de sessão foi copiado: {0}"
+    "loginCommandCopied": "Nenhum terminal encontrado. O comando de início de sessão foi copiado: {0}",
+    "providerRetired": "{0} já não está disponível.",
+    "providerRetiredUse": "{0} já não está disponível. Usa {1} em alternativa.",
+    "apiKeyLoginConfirm": "{0} vai iniciar sessão com a tua chave API do {1} em vez de uma conta. Para isso o AI.duino altera {2}, por isso também se aplica fora do AI.duino.",
+    "apiKeyLoginEnabled": "{0} usa agora a tua chave API do {1}."
   },
   "buttons": {
     "chooseModel": "Escolher Modelo de IA",
@@ -118,7 +122,8 @@
     "configureNodePath": "Configurar caminho do Node.js",
     "enterNodePath": "Inserir caminho do Node.js v20+",
     "testProviders": "Testar fornecedores",
-    "loginTerminal": "Iniciar sessão num terminal"
+    "loginTerminal": "Iniciar sessão num terminal",
+    "useApiKey": "Usar chave API do {0}"
   },
   "descriptions": {
     "improveCodeSelected": "Otimizar código selecionado",
@@ -152,7 +157,8 @@
   },
   "labels": {
     "active": "Ativo",
-    "aiHints": "DICAS DA IA"
+    "aiHints": "DICAS DA IA",
+    "retired": "Descontinuado"
   },
   "prompts": {
     "enterApiKey": "Insira a Chave API {0}",
@@ -261,7 +267,9 @@
     "localProviderNotFound": "{0} não encontrado em '{1}'. Por favor configure o caminho correto através de 'Inserir chave API'.",
     "localProviderNotRunning": "Não está executando. Por favor inicie.",
     "localProviderTimeout": "Sessão expirada",
-    "agentLogin": "{0} precisa de um novo início de sessão."
+    "agentLogin": "{0} precisa de um novo início de sessão.",
+    "apiKeyLoginNoKey": "{0} precisa da tua chave API do {1}, mas não há nenhuma guardada no AI.duino. Configura-a primeiro para o {1}.",
+    "apiKeyLoginFailed": "Não foi possível alterar {0}. Verifica o ficheiro."
   },
   "statusBar": {
     "tooltip": "AI.duino : {0}\nHoje: {1} Tokens{2}\nEntrada: {3} | Saída: {4}\nClique para menu • Ctrl+Shift+C • Clique direito para trocar",

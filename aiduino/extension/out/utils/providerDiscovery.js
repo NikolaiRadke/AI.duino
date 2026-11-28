@@ -13,13 +13,14 @@ const { execSync } = require('child_process');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
+const cliSupport = require('../localProviders/processProviders/cliSupport');
 
 /**
  * Find an executable in system PATH or common locations
  * @param {string} name - Executable name (e.g., 'claude', 'vibe', 'gemini')
  * @returns {string|null} Path to executable or null if not found
  */
-function findExecutable(name) {
+function findExecutable(name, extraPaths = []) {
     const isWindows = process.platform === 'win32';
     
     // 1. Try system PATH first
@@ -33,8 +34,8 @@ function findExecutable(name) {
         // Not in PATH, continue searching
     }
     
-    // 2. Check common installation locations
-    const commonPaths = getCommonInstallPaths(name);
+    // 2. Check install locations from the config first, then the common ones
+    const commonPaths = [...extraPaths, ...getCommonInstallPaths(name)];
     for (const testPath of commonPaths) {
         if (fs.existsSync(testPath)) {
             return testPath;
@@ -222,13 +223,16 @@ function discoverProvider(providerId, providerConfig) {
         'groqcode': 'groq'
     };
     
-    const execName = executableNames[providerId];
+    // New CLI providers only need processConfig.command in the config
+    const command = providerConfig?.processConfig?.command;
+    const execName = executableNames[providerId]
+        || (typeof command === 'string' && /^[\w.-]+$/.test(command) ? command : null);
     if (!execName) {
         return null;
     }
     
     // Find the executable
-    const execPath = findExecutable(execName);
+    const execPath = findExecutable(execName, cliSupport.candidatePaths(providerConfig?.cli, execName));
     if (!execPath) {
         return null;
     }

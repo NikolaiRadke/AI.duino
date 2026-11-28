@@ -429,6 +429,113 @@ function checkCliProvider(key, cfg) {
     }
 
     checkModelDiscovery(cfg);
+    checkAgentModule(cfg);
+    if (cfg.cli !== undefined) checkCliBlock(cfg.cli);
+}
+
+// ===== CLI BLOCK CHECKS (AI.duino ≥ 2.9.0) =====
+
+const MODULE_DIR = path.join(__dirname, '..', 'localProviders', 'processProviders');
+const CLI_GROUPS = ['chat', 'agentic', 'model', 'resume', 'prompt'];
+const ORDER_NAMES = ['base', 'model', 'resume', 'prompt'];
+const MODEL_FORMATS = ['lines', 'codex-json', 'opencode-verbose'];
+const VERSION_PATTERN = /^\d+\.\d+\.\d+$/;
+
+function isStringList(value) {
+    return Array.isArray(value) && value.every(item => typeof item === 'string');
+}
+
+function compiles(source) {
+    try {
+        new RegExp(source, 'i');
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+/**
+ * The agent module named in the config must exist (it is loaded with require)
+ * @param {Object} cfg - Provider config
+ */
+function checkAgentModule(cfg) {
+    if (cfg.agentModule === undefined) return;
+    const valid = typeof cfg.agentModule === 'string' && /^[A-Za-z][A-Za-z0-9]*$/.test(cfg.agentModule);
+    check(`agentModule '${cfg.agentModule}' is a plain module name`, valid);
+    if (valid) {
+        check(`agent module ${cfg.agentModule}.js exists`, fs.existsSync(path.join(MODULE_DIR, `${cfg.agentModule}.js`)));
+    }
+}
+
+/**
+ * Shape of the optional "cli" block (see localProviders/processProviders/cliSupport.js)
+ * @param {Object} block - cli block
+ */
+function checkCliBlock(block) {
+    check('cli is an object', block && typeof block === 'object' && !Array.isArray(block));
+    if (!block || typeof block !== 'object') return;
+    const args = block.args;
+    if (args !== undefined) {
+        check('cli.args.chat is a list of strings',    isStringList(args.chat));
+        check('cli.args.agentic is a list of strings', isStringList(args.agentic));
+        for (const group of CLI_GROUPS.slice(2)) {
+            if (args[group] !== undefined) check(`cli.args.${group} is a list of strings`, isStringList(args[group]));
+        }
+        const unknown = Object.keys(args).filter(key => !CLI_GROUPS.includes(key) && key !== 'order');
+        check('cli.args has only known groups', unknown.length === 0, unknown.join(', '));
+        if (args.order !== undefined) {
+            check('cli.args.order names known groups',
+                  isStringList(args.order) && args.order.every(name => ORDER_NAMES.includes(name)));
+        }
+    }
+    if ('stdin' in block) check('cli.stdin is a string or null', block.stdin === null || typeof block.stdin === 'string');
+    for (const key of ['sessionNotFound', 'authError']) {
+        if (block[key] !== undefined) check(`cli.${key} is a valid pattern`, typeof block[key] === 'string' && compiles(block[key]));
+    }
+    if (block.loginArgs !== undefined) check('cli.loginArgs is a list of strings', isStringList(block.loginArgs));
+    if (block.minVersion !== undefined) check('cli.minVersion is x.y.z', VERSION_PATTERN.test(String(block.minVersion)));
+    if (block.updateHint !== undefined) check('cli.updateHint is a string', typeof block.updateHint === 'string');
+    if (block.candidates !== undefined) {
+        check('cli.candidates.unix/windows are lists of strings',
+              ['unix', 'windows'].every(os => block.candidates[os] === undefined || isStringList(block.candidates[os])));
+    }
+    if (block.modelsCommand !== undefined) {
+        check('cli.modelsCommand.args is a list of strings', isStringList(block.modelsCommand.args));
+        check('cli.modelsCommand.format is known', MODEL_FORMATS.includes(block.modelsCommand.format), block.modelsCommand.format);
+    }
+    if (block.apiKeyLogin !== undefined) {
+        const login = block.apiKeyLogin;
+        check('cli.apiKeyLogin has keyFrom, env, settingsFile, settings',
+              typeof login?.keyFrom === 'string' && /^[A-Z][A-Z0-9_]*$/.test(login?.env || '')
+              && typeof login?.settingsFile === 'string' && login?.settings && typeof login.settings === 'object');
+    }
+    check('cli contains no functions', !JSON.stringify(block, (k, v) => (typeof v === 'function' ? '__fn__' : v)).includes('__fn__'));
+}
+
+/**
+ * Shape of RUNTIME_CONFIG (see utils/runtimeConfig.js)
+ * @param {Object|undefined} runtime - RUNTIME_CONFIG export
+ */
+function checkRuntimeConfig(runtime) {
+    if (runtime === undefined) {
+        info('No RUNTIME_CONFIG (AI.duino < 2.9.0 config)');
+        return;
+    }
+    check('RUNTIME_CONFIG is an object', runtime && typeof runtime === 'object' && !Array.isArray(runtime));
+    if (!runtime || typeof runtime !== 'object') return;
+    if (runtime.deprecationKeywords !== undefined) {
+        check('deprecationKeywords is a list of strings', isStringList(runtime.deprecationKeywords));
+    }
+    if (runtime.boardLogPatterns !== undefined) {
+        check('boardLogPatterns are valid patterns with a group',
+              isStringList(runtime.boardLogPatterns) && runtime.boardLogPatterns.length > 0
+              && runtime.boardLogPatterns.every(p => compiles(p) && new RegExp(p).source.includes('(')));
+    }
+    for (const key of ['ideLogDirs', 'arduinoCliPaths', 'arduinoCliConfigs']) {
+        if (runtime[key] === undefined) continue;
+        check(`${key} has lists of strings per platform`,
+              ['linux', 'darwin', 'win32'].every(os => runtime[key][os] === undefined || isStringList(runtime[key][os])));
+    }
 }
 
 // ===== HTTP PROVIDER CHECKS =====
@@ -579,8 +686,9 @@ async function runTests() {
     // --- Syntax check ---
     let PROVIDER_CONFIGS;
     let CONFIG_VERSION;
+    let RUNTIME_CONFIG;
     try {
-        ({ PROVIDER_CONFIGS, CONFIG_VERSION } = require('./providerConfigs.js'));
+        ({ PROVIDER_CONFIGS, CONFIG_VERSION, RUNTIME_CONFIG } = require('./providerConfigs.js'));
         console.log(`${PASS} providerConfigs.js loaded successfully`);
         totalPass++;
     } catch (e) {
@@ -619,6 +727,10 @@ async function runTests() {
         section(`${cfg.icon}  ${cfg.name}  (${k})`);
         await checkHttpProvider(k, cfg);
     }
+
+    banner('Runtime Config');
+    section('RUNTIME_CONFIG');
+    checkRuntimeConfig(RUNTIME_CONFIG);
 
     banner('Model Catalog');
     await checkCatalog(PROVIDER_CONFIGS);
