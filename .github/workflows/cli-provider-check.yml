@@ -1,0 +1,64 @@
+# Installs every CLI provider and checks the options AI.duino passes against the
+# real CLIs. The CLIs change without AI.duino changing anything, so this runs
+# weekly before the scheduled task "AI.duino Provider-Config Wochencheck", which
+# reads the result. Deliberately not a gate on providerConfigs.js PRs: the options
+# live in the extension code, so a failure here needs a release, not a config fix.
+name: CLI provider check
+
+on:
+  schedule:
+    - cron: '47 3 * * 1'   # Mondays 03:47 UTC, before the scheduled task in winter and summer time
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'aiduino/extension/out/localProviders/processProviders/**'
+      - '.github/scripts/check-cli-providers.js'
+      - '.github/workflows/cli-provider-check.yml'
+  pull_request:
+    paths:
+      - 'aiduino/extension/out/localProviders/processProviders/**'
+      - '.github/scripts/check-cli-providers.js'
+      - '.github/workflows/cli-provider-check.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # The install commands are part of the check: a broken one fails the run
+      - name: Install CLIs
+        shell: bash
+        run: |
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          echo "$HOME/.opencode/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.local/bin:$HOME/.opencode/bin:$PATH"
+          failed=0
+          while IFS=$'\t' read -r id command; do
+            echo "::group::$id: $command"
+            (bash -c "$command" < /dev/null) || { echo "::error::Install of $id failed: $command"; failed=1; }
+            echo "::endgroup::"
+          done < <(node .github/scripts/check-cli-providers.js --install)
+          exit $failed
+
+      # Also after a failed install, so the report shows everything at once
+      - name: Check options
+        if: success() || failure()
+        shell: bash
+        run: |
+          set -o pipefail
+          node .github/scripts/check-cli-providers.js --all | tee "$RUNNER_TEMP/cli-report.txt"
+
+      - name: Job summary
+        if: always()
+        run: |
+          { echo '### CLI provider check'; echo '```'; cat "$RUNNER_TEMP/cli-report.txt" 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
