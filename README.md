@@ -14,7 +14,8 @@ Since **V2.6.0**, AI.duino supports full Agentic Coding: Unlike traditional AI c
 > **V2.8.0 is the last feature release.** AI.duino keeps getting provider and model updates, but new features go to its little brother **[Agentuino](https://github.com/NikolaiRadke/Agentuino)**: purely agentic, with sketch projects, serial output for the agent and debugging with [ArduDebug](https://github.com/NikolaiRadke/ArduDebug).
 
 🆕 What's new?  
-* **28.11.2026** Release **V2.9.0** with **Antigravity CLI** and provider fixes via config update, no new release needed.  
+* **28.11.2026** Release **V2.9.0**, a maintenance release for long-term operation: changed CLIs, retired models and IDE changes can now be fixed by provider config updates without a new release. New provider **Antigravity CLI**, the successor of Gemini CLI.  
+    -- More news? Check the [newsblog](https://github.com/NikolaiRadke/AI.duino/blob/main/NEWS.md).
    
 ## Features
 
