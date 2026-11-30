@@ -65,7 +65,7 @@ your_provider: {
 */
 
 // Version
-const CONFIG_VERSION = '281126'; 
+const CONFIG_VERSION = '301126'; 
 const REMOTE_CONFIG_URL = 'https://raw.githubusercontent.com/NikolaiRadke/AI.duino/refs/heads/main/aiduino/extension/out/config/providerConfigs.js';
 
 // All AI provider configurations
@@ -717,11 +717,12 @@ const PROVIDER_CONFIGS = {
         headers: (key) => ({ 'Authorization': `Bearer ${key}` }),
         // Popular models on Together AI
         // Models from the Together serverless list (Nov 2026; Llama 3.3 70B Turbo and DeepSeek V4 Flash 0731 left serverless)
+        // GPT OSS 120B leaves serverless on Dec 9, 2026; official replacement is GLM 5.3 Flash (docs.together.ai/docs/deprecations, as of Nov 30, 2026)
         availableModels: [
             { 
-                id: 'openai/gpt-oss-120b', 
-                name: 'GPT OSS 120B',
-                pricing: { input: 0.15 / 1000000, output: 0.60 / 1000000 }
+                id: 'zai-org/GLM-5.3-Flash', 
+                name: 'GLM 5.3 Flash',
+                pricing: { input: 0.15 / 1000000, output: 0.50 / 1000000 }  // together.ai/models/glm-5-3-flash, as of Nov 30, 2026
             },
             { 
                 id: 'deepseek-ai/DeepSeek-V4.1-Flash-1017', 
@@ -736,14 +737,14 @@ const PROVIDER_CONFIGS = {
         ],
         extractModels: (data) => data.data || [],
         selectBest: (models) => models[0],
-        fallback: 'openai/gpt-oss-120b',
+        fallback: 'zai-org/GLM-5.3-Flash',
         modelDiscovery: {
             enabled: true,
             cacheMinutes: 120,
             extractModels: (data) => data.data || [],
-            selectDefault: (models) => models.find(m => m.id === 'openai/gpt-oss-120b') || models.find(m => m.id?.includes('DeepSeek-V4.1-Flash')) || models[0],
+            selectDefault: (models) => models.find(m => m.id === 'zai-org/GLM-5.3-Flash') || models.find(m => m.id?.includes('DeepSeek-V4.1-Flash')) || models[0],
             staticModels: [
-                { id: 'openai/gpt-oss-120b', name: 'GPT OSS 120B', displayName: 'GPT OSS 120B', pricing: { input: 0.15 / 1000000, output: 0.60 / 1000000 } },
+                { id: 'zai-org/GLM-5.3-Flash', name: 'GLM 5.3 Flash', displayName: 'GLM 5.3 Flash', pricing: { input: 0.15 / 1000000, output: 0.50 / 1000000 } },
                 { id: 'deepseek-ai/DeepSeek-V4.1-Flash-1017', name: 'DeepSeek V4.1 Flash (1017)', displayName: 'DeepSeek V4.1 Flash', pricing: { input: 0.30 / 1000000, output: 1.20 / 1000000 } }
             ]
         },
