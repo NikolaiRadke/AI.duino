@@ -65,7 +65,7 @@ your_provider: {
 */
 
 // Version
-const CONFIG_VERSION = '301126'; 
+const CONFIG_VERSION = '071226'; 
 const REMOTE_CONFIG_URL = 'https://raw.githubusercontent.com/NikolaiRadke/AI.duino/refs/heads/main/aiduino/extension/out/config/providerConfigs.js';
 
 // All AI provider configurations
@@ -248,7 +248,7 @@ const PROVIDER_CONFIGS = {
             },
             staticModels: [
                 { id: 'models/gemini-3.8-flash', name: 'Gemini 3.8 Flash', displayName: 'Gemini 3.8 Flash' },
-                { id: 'models/gemini-4-argon', name: 'Gemini 4 Argon', displayName: 'Gemini 4 Argon' },
+                { id: 'models/gemini-4-hydrogen', name: 'Gemini 4 Hydrogen', displayName: 'Gemini 4 Hydrogen' },  // Free and paid tier; Gemini 4 Argon deprecated (routes to Carbon from Dec 15, 2026)
                 { id: 'models/gemini-3.6-flash', name: 'Gemini 3.6 Flash', displayName: 'Gemini 3.6 Flash' },
                 { id: 'models/gemini-3.5-flash-lite', name: 'Gemini 3.5 Flash-Lite', displayName: 'Gemini 3.5 Flash-Lite' },
                 { id: 'models/gemini-3.1-pro-preview', name: 'Gemini 3.1 Pro (Preview)', displayName: 'Gemini 3.1 Pro' }
@@ -256,7 +256,7 @@ const PROVIDER_CONFIGS = {
         },
         prices: {
             input: 0.75 / 1000000,    // $0.75 per 1M tokens (Gemini 3.6-3.8 Flash until Dec 31, 2026; $1.50 from Jan 1, 2027)
-            output: 3.75 / 1000000    // $3.75 per 1M tokens ($7.50 from Jan 1, 2027); 4 Argon: $2/$10 until Nov 30, 2026, then $4/$20; 3.1 Pro Preview: $2.00/$12.00
+            output: 3.75 / 1000000    // $3.75 per 1M tokens ($7.50 from Jan 1, 2027); 4 Hydrogen: $1.50/$7.50, 3.5 Flash-Lite: $0.30/$2.50, 3.1 Pro Preview: $2.00/$12.00 (Google AI Studio docs, as of Dec 7, 2026)
         },
         apiConfig: {
             apiPath: (modelId, key) => {
@@ -307,10 +307,9 @@ const PROVIDER_CONFIGS = {
             staticModels: [
                 { id: 'mistral-large-latest', name: 'Mistral Large 3', displayName: 'Mistral Large 3' },
                 { id: 'mistral-small-latest', name: 'Mistral Small 4', displayName: 'Mistral Small 4' },
-                { id: 'codestral-latest', name: 'Codestral', displayName: 'Codestral' },
                 // Mistral Large 3 and Medium 3.5 are deprecated since Oct 31, 2026 and retire on Apr 30, 2027 (replacement: Large 4)
                 { id: 'mistral-medium-latest', name: 'Mistral Medium 3.5', displayName: 'Mistral Medium 3.5' },
-                { id: 'mistral-large-4', name: 'Mistral Large 4', displayName: 'Mistral Large 4' }  // GA since Nov 5, 2026
+                { id: 'mistral-large-4-0', name: 'Mistral Large 4', displayName: 'Mistral Large 4' }  // GA since Nov 5, 2026; Codestral 25.08 deprecated since Nov 30, 2026
             ]
         },
         prices: {
@@ -498,8 +497,8 @@ const PROVIDER_CONFIGS = {
             ]
         },
         prices: {
-            input: 0.15 / 1000000,    // $0.15 per 1M tokens (GPT OSS 120B)
-            output: 0.60 / 1000000    // $0.60 per 1M tokens; GPT OSS 20B: $0.075/$0.30, Qwen 3.8 27B: $0.80/$4.00
+            input: 0.33 / 1000000,    // $0.33 per 1M tokens (GPT OSS 120B)
+            output: 0.71 / 1000000    // $0.71 per 1M tokens; GPT OSS 20B: $0.17/$0.36, Qwen 3.8 27B: $0.80/$4.00 (console.groq.com/docs/models, as of Dec 7, 2026)
         },
         apiConfig: {
             apiPath: '/openai/v1/chat/completions',
@@ -545,11 +544,6 @@ const PROVIDER_CONFIGS = {
                 pricing: { input: 0.135 / 1000000, output: 0.40 / 1000000 }
             },
             { 
-                id: 'Qwen/Qwen2.5-Coder-32B-Instruct', 
-                name: 'Qwen 2.5 Coder 32B',
-                pricing: { input: 0.06 / 1000000, output: 0.20 / 1000000 }
-            },
-            { 
                 id: 'Qwen/Qwen3-Coder-480B-A35B-Instruct', 
                 name: 'Qwen3 Coder 480B',
                 pricing: { input: 0.38 / 1000000, output: 1.55 / 1000000 }
@@ -587,7 +581,6 @@ const PROVIDER_CONFIGS = {
             enabled: false,  // Use static availableModels list instead
             staticModels: [
                 { id: 'meta-llama/Llama-3.3-70B-Instruct', name: 'Llama 3.3 70B Instruct', displayName: 'Llama 3.3 70B' },
-                { id: 'Qwen/Qwen2.5-Coder-32B-Instruct', name: 'Qwen 2.5 Coder 32B', displayName: 'Qwen 2.5 Coder' },
                 { id: 'Qwen/Qwen3-Coder-480B-A35B-Instruct', name: 'Qwen3 Coder 480B', displayName: 'Qwen3 Coder 480B' },
                 { id: 'Qwen/Qwen3-32B', name: 'Qwen3 32B', displayName: 'Qwen3 32B' },
                 { id: 'meta-llama/Llama-3.1-8B-Instruct', name: 'Llama 3.1 8B Instruct', displayName: 'Llama 3.1 8B' },
@@ -1187,7 +1180,6 @@ const PROVIDER_CONFIGS = {
             staticModels: [
                 { id: 'gemini-flash-latest', name: 'Gemini Flash (latest)', displayName: 'Gemini Flash (latest)' },
                 { id: 'gemini-3.8-flash', name: 'Gemini 3.8 Flash', displayName: 'Gemini 3.8 Flash' },
-                { id: 'gemini-4-argon', name: 'Gemini 4 Argon', displayName: 'Gemini 4 Argon' },
                 { id: 'gemini-3.6-flash', name: 'Gemini 3.6 Flash', displayName: 'Gemini 3.6 Flash' },
                 { id: 'gemini-3.1-pro-preview', name: 'Gemini 3.1 Pro (Preview)', displayName: 'Gemini 3.1 Pro' }
             ],
@@ -1330,8 +1322,8 @@ const PROVIDER_CONFIGS = {
             }
         },
         prices: {
-            input: 0.15 / 1000000,    // GPT OSS 120B on Groq
-            output: 0.60 / 1000000
+            input: 0.33 / 1000000,    // GPT OSS 120B on Groq
+            output: 0.71 / 1000000    // console.groq.com/docs/models, as of Dec 7, 2026
         }
     },
 
