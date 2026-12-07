@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:platform.claude.com)",
+      "WebFetch(domain:code.claude.com)",
+      "WebFetch(domain:developers.openai.com)",
+      "WebFetch(domain:learn.chatgpt.com)",
+      "WebFetch(domain:ai.google.dev)",
+      "WebFetch(domain:aistudio.google.com)",
+      "WebFetch(domain:geminicli.com)",
+      "WebFetch(domain:docs.mistral.ai)",
+      "WebFetch(domain:docs.perplexity.ai)",
+      "WebFetch(domain:docs.cohere.com)",
+      "WebFetch(domain:console.groq.com)",
+      "WebFetch(domain:fireworks.ai)",
+      "WebFetch(domain:docs.together.ai)",
+      "WebFetch(domain:www.together.ai)",
+      "WebFetch(domain:huggingface.co)",
+      "WebFetch(domain:openrouter.ai)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:lmstudio.ai)",
+      "WebFetch(domain:opencode.ai)"
+    ]
+  }
+}
