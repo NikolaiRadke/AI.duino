@@ -13,6 +13,7 @@
       "WebFetch(domain:docs.cohere.com)",
       "WebFetch(domain:console.groq.com)",
       "WebFetch(domain:fireworks.ai)",
+      "WebFetch(domain:docs.fireworks.ai)",
       "WebFetch(domain:docs.together.ai)",
       "WebFetch(domain:www.together.ai)",
       "WebFetch(domain:huggingface.co)",
