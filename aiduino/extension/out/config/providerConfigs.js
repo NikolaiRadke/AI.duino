@@ -65,7 +65,7 @@ your_provider: {
 */
 
 // Version
-const CONFIG_VERSION = '071226'; 
+const CONFIG_VERSION = '211226'; 
 const REMOTE_CONFIG_URL = 'https://raw.githubusercontent.com/NikolaiRadke/AI.duino/refs/heads/main/aiduino/extension/out/config/providerConfigs.js';
 
 // All AI provider configurations
@@ -173,12 +173,12 @@ const PROVIDER_CONFIGS = {
             },
             staticModels: [
                 { id: 'gpt-6.1-terra', name: 'GPT-6.1 Terra', displayName: 'GPT-6.1 Terra' },
+                { id: 'gpt-6.3-astra', name: 'GPT-6.3 Astra', displayName: 'GPT-6.3 Astra' },  // Released Dec 11, 2026
                 { id: 'gpt-6.2-sol', name: 'GPT-6.2 Sol', displayName: 'GPT-6.2 Sol' },  // Released Nov 17, 2026
                 { id: 'gpt-6.2-astra', name: 'GPT-6.2 Astra', displayName: 'GPT-6.2 Astra' },  // Released Nov 17, 2026
                 { id: 'gpt-6.1-sol', name: 'GPT-6.1 Sol', displayName: 'GPT-6.1 Sol' },
                 { id: 'gpt-6-luna', name: 'GPT-6 Luna', displayName: 'GPT-6 Luna' },
-                { id: 'gpt-6-astra', name: 'GPT-6 Astra', displayName: 'GPT-6 Astra' },
-                { id: 'gpt-5.6-terra', name: 'GPT-5.6 Terra', displayName: 'GPT-5.6 Terra' }
+                { id: 'gpt-6-astra', name: 'GPT-6 Astra', displayName: 'GPT-6 Astra' }
             ]
         },
         prices: {
@@ -306,9 +306,9 @@ const PROVIDER_CONFIGS = {
             selectDefault: (models) => models.find(m => m.id === 'mistral-large-latest') || models.find(m => m.id?.includes('large')) || models.find(m => m.id?.includes('small-latest')) || models[0],
             staticModels: [
                 { id: 'mistral-large-latest', name: 'Mistral Large 3', displayName: 'Mistral Large 3' },
+                { id: 'mistral-5-flash', name: 'Mistral 5 Flash (Preview)', displayName: 'Mistral 5 Flash' },  // Public Preview since Dec 17, 2026; $0.21/$0.60 per 1M (docs.mistral.ai, as of Dec 21, 2026)
                 { id: 'mistral-small-latest', name: 'Mistral Small 4', displayName: 'Mistral Small 4' },
-                // Mistral Large 3 and Medium 3.5 are deprecated since Oct 31, 2026 and retire on Apr 30, 2027 (replacement: Large 4)
-                { id: 'mistral-medium-latest', name: 'Mistral Medium 3.5', displayName: 'Mistral Medium 3.5' },
+                // Mistral Large 3 (fallback) is deprecated since Oct 31, 2026 and retires on Apr 30, 2027 (replacement: Large 4); Medium 3.5 removed (deprecated)
                 { id: 'mistral-large-4-0', name: 'Mistral Large 4', displayName: 'Mistral Large 4' }  // GA since Nov 5, 2026; Codestral 25.08 deprecated since Nov 30, 2026
             ]
         },
@@ -711,6 +711,7 @@ const PROVIDER_CONFIGS = {
         // Popular models on Together AI
         // Models from the Together serverless list (Nov 2026; Llama 3.3 70B Turbo and DeepSeek V4 Flash 0731 left serverless)
         // GPT OSS 120B leaves serverless on Dec 9, 2026; official replacement is GLM 5.3 Flash (docs.together.ai/docs/deprecations, as of Nov 30, 2026)
+        // Qwen 3.8 Flash removed from serverless on Dec 18, 2026; DeepSeek V4.1 Flash 1214 on serverless since Dec 15, 2026 (docs.together.ai, as of Dec 21, 2026)
         availableModels: [
             { 
                 id: 'zai-org/GLM-5.3-Flash', 
@@ -718,14 +719,14 @@ const PROVIDER_CONFIGS = {
                 pricing: { input: 0.15 / 1000000, output: 0.50 / 1000000 }  // together.ai/models/glm-5-3-flash, as of Nov 30, 2026
             },
             { 
+                id: 'deepseek-ai/DeepSeek-V4.1-Flash-1214', 
+                name: 'DeepSeek V4.1 Flash (1214)',
+                pricing: { input: 0.24 / 1000000, output: 0.96 / 1000000 }  // docs.together.ai/docs/changelog, as of Dec 21, 2026
+            },
+            { 
                 id: 'deepseek-ai/DeepSeek-V4.1-Flash-1017', 
                 name: 'DeepSeek V4.1 Flash (1017)',
                 pricing: { input: 0.30 / 1000000, output: 1.20 / 1000000 }
-            },
-            { 
-                id: 'Qwen/Qwen3.8-Flash', 
-                name: 'Qwen 3.8 Flash',
-                pricing: { input: 0.15 / 1000000, output: 0.47 / 1000000 }
             }
         ],
         extractModels: (data) => data.data || [],
